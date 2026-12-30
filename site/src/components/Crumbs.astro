@@ -11,12 +11,12 @@ const { title } = Astro.props;
   <span aria-current="page">{title}</span>
 </nav>
 <style>
-  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; font-size: .9rem; line-height: 1.4; font-weight: 580; color: var(--muted); margin-block: 9px 10px }
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; font-size: var(--size-meta); line-height: 1.43; font-weight: 600; color: var(--muted); margin-block: 12px }
   .crumbs a { color: var(--ink); text-decoration: none }
   .crumbs a:hover { text-decoration: underline }
   .crumbs span { overflow-wrap: anywhere }
   @media(max-width: 660px) {
-    .crumbs { margin-block: 12px 20px; font-size: .85rem }
+    .crumbs { margin-block: 12px 20px }
     .crumbs span, .crumbs :global(svg:last-of-type) { display: none }
   }
 </style>

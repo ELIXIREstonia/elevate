@@ -1,30 +1,15 @@
-/* Visual language from the December concept. Darker oranges keep link and button text legible. */
+@import './foundations.css';
+
 :root {
-  --ink: #06193e;
-  --body: #152b50;
-  --muted: #435b78;
-  --navy: #052d50;
-  --orange: #ff6d00;
-  --action: #cb4a00;
-  --accent: #fa6400;
-  --hover: #983400;
-  --pale: #edf6ff;
-  --paler: #f5faff;
-  --line: #d6e4f2;
-  --display: 'Inter Variable', Arial, sans-serif;
-  --headline: 'Figtree Variable', var(--display);
-  --radius: 12px;
-  --gutter: clamp(20px, 5vw, 78px);
-  --max: 1232px;
-  --space: clamp(30px,3.35vw,54px);
-  font-family: var(--display);
+  font-family: var(--font-body);
   color: var(--body);
-  background: white;
+  background: var(--paper);
   font-size: 100%;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   scroll-padding-top: 20px;
+  scrollbar-gutter: stable;
 }
 *, *::before, *::after { box-sizing: border-box }
 body, h1, h2, h3, h4, p, ul, ol, figure, dl, dd, blockquote { margin: 0 }
@@ -39,7 +24,7 @@ button { border: none; background: none; padding: 0 }
 a, button, summary { touch-action: manipulation }
 button, a { -webkit-tap-highlight-color: transparent; transition: background-color .18s, color .18s, border-color .18s, box-shadow .18s }
 [hidden], html:not(.js) .js-only { display: none !important }
-:focus-visible { outline: 3px solid #006abb; outline-offset: 4px; border-radius: 3px }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 3px }
 main:focus { outline: 0 }
 :target:not(main, #contact) { scroll-margin-block: 35px }
 .sr-only, .skip:not(:focus) {
@@ -47,79 +32,63 @@ main:focus { outline: 0 }
   clip-path: inset(50%); white-space: nowrap; border: 0
 }
 .skip:focus { position: fixed; top: 12px; left: 16px; padding: 12px; background: white; z-index: 20 }
-.wrap { width: min(var(--max), 100% - var(--gutter) * 2); margin-inline: auto }
-.section { margin-block-start: var(--space) }
 main { min-height: 50vh; padding-bottom: var(--space) }
-h1,h2,h3,h4 { font-family: var(--display); font-weight: 750; color: var(--ink); text-wrap: pretty; overflow-wrap: anywhere }
-h1 { font-family: var(--headline); font-size: clamp(2.2rem,4vw,3.8rem); line-height: 1.06; letter-spacing: -.021em }
-h2 { font-size: clamp(1.65rem,2.85vw,2.52rem); line-height: 1.14; letter-spacing: -.028em }
-h3 { font-size: clamp(1.22rem,1.98vw,1.67rem); line-height: 1.16; letter-spacing: -.024em }
-h4 { font-size: 1.075rem; line-height: 1.32; letter-spacing: -.02em }
-p { text-wrap: pretty }
-.lead { font-size: clamp(1.06rem,1.46vw,1.3rem); color: var(--body); line-height: 1.32; letter-spacing: -.01em }
-.eyebrow { font-size: clamp(.81rem,1.33vw,1.08rem); color: var(--ink); font-weight: 800; line-height: 1.5; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 15px }
 .rule::after { content: ''; width: 56px; height: 4px; border-radius: 3px; margin-top: 10px; display: block; background-color: var(--orange) }
 h3.rule::after { width: 42px; margin-top: 10px; height: 3px }
 .row-between, .inline, .more, .button, .chips, .meta { display: flex; align-items: center }
 .row-between { gap: 1rem; justify-content: space-between }
 .inline { gap: 9px }
 .more, .button {
-  display: inline-flex; gap: .6em; justify-content: center; font-weight: 660;
+  display: inline-flex; gap: .6em; justify-content: center; font-weight: 700;
   line-height: 1.27; text-decoration: none; text-align: center;
 }
-.more { font-size: .99rem; color: var(--action); min-height: 40px }
+.more { font-size: var(--size-body); color: var(--action); min-height: 40px }
 .more:hover { color: var(--hover); text-decoration: underline }
 .more svg, .button svg, .round-arrow svg { transition: transform .18s }
 a.more:hover svg, a.button:hover svg, .link-card:hover .round-arrow svg { transform: translateX(3px) }
-.button { background: var(--action); color: white; border-radius: 100px; padding: 10px 24px; font-size: 1.05rem; width: fit-content; min-height: 46px; border: 1.5px solid transparent }
-@media (min-width: 761px) {
-  .button:not(.outline, .dark, .compact) { background: var(--accent); font-size: 1.17rem; min-height: 40px; padding-block: 7px; padding-inline: 21px; font-weight: 700 }
-  .button:not(.outline, .dark, .compact):hover { background: #c44500 }
-}
+.button { background: var(--action); color: var(--paper); border-radius: 100px; padding: 10px 20px; font-size: var(--size-body); width: fit-content; min-height: 44px; border: 1px solid transparent }
 .button:hover { background: var(--hover) }
-.button.compact { padding: 8px 17px; font-size: .9rem; min-height: 37px }
+.button.compact { padding: 8px 16px; font-size: var(--size-meta); min-height: 40px }
 .button.outline { color: var(--ink); background: white; border-color: var(--ink) }
 .button.outline:hover, .button.dark { background: var(--ink); color: white }
 .button.dark:hover { background: #144e79 }
 .chips { flex-wrap: wrap; gap: 8px }
 .chip, .pill {
-  display: inline-flex; align-items: center; gap: .5em; padding: .29em .82em; font-weight: 650;
-  font-size: .94rem; line-height: 1.4; background: #e6f2ff; color: var(--ink); border-radius: 100px;
+  display: inline-flex; align-items: center; gap: .5em; padding: .29em .82em; font-weight: 600;
+  font-size: var(--size-meta); line-height: 1.43; background: #e6f2ff; color: var(--ink); border-radius: 100px;
 }
 a.chip { text-decoration: none }
 a.chip:hover { background: #c7e5ff }
-.chip.small { font-size: .8rem; color: #11478a; padding: .24em .85em }
-.pill { color: #07508a; background: #dcefff; text-transform: uppercase; letter-spacing: .025em; font-weight: 800; font-size: .72rem; line-height: 1.25; padding: .34em .87em; max-width: 100%; overflow-wrap: anywhere }
+.chip.small { font-size: var(--size-label); color: #11478a; padding: .24em .85em }
+.pill { color: #07508a; background: #dcefff; text-transform: uppercase; letter-spacing: .025em; font-weight: 750; font-size: var(--size-label); line-height: 1.33; padding: .34em .87em; max-width: 100%; overflow-wrap: anywhere }
 [data-tone="green"] { color: #086146; background: #dbf6e8 }
 [data-tone="purple"] { color: #522782; background: #eee5ff }
 [data-tone="orange"] { color: #963400; background: #ffead8 }
-.note { font-size: .95rem; line-height: 1.5; color: var(--muted) }
 .icon-disc { width: 58px; height: 58px; flex: none; display: inline-grid; place-items: center; color: var(--ink); background: #e5f2ff; border-radius: 50% }
 .icon-disc.small { width: 42px; height: 42px }
 .section-label { display: flex; align-items: center; gap: 15px }
 .section-label + :is(p,.grid) { margin-top: 24px }
 .band { background: linear-gradient(110deg, #f4f8fc, #eaf4fe); border-radius: 18px; padding: clamp(20px,2.3vw,34px) }
-.empty { padding: 28px 30px; background: var(--paler); border-radius: var(--radius); color: var(--muted) }
-.prose { font-size: 1.125rem; line-height: 1.47; max-width: 71ch; overflow-wrap: anywhere }
+.empty { padding: 28px 30px; background: var(--pale); border-radius: var(--radius); color: var(--muted) }
 .prose p + p, .prose ul, .prose ol { margin-top: .75em }
 .prose h2, .prose h3 { margin-block: 1.4em .5em }
-.prose h2 { font-size: 1.68rem }
-.prose a { color: var(--action); font-weight: 650 }
+.prose h2 { font-size: var(--size-subhead) }
+.prose a { color: var(--action); font-weight: 600 }
 .prose img { margin-block: 1.4em; border-radius: 14px }
 .prose blockquote { border-inline-start: 4px solid var(--orange); padding-inline: 1em; margin-block: 1.25em }
-.article-simple { max-width: min(100% - 40px, 800px); margin-inline: auto; margin-block-start: var(--space) }
-.article-simple h1 { margin-bottom: 34px }
+.article-simple { margin-block-start: var(--space) }
+@media (min-width: 1001px) {
+  .article-simple { width: calc((var(--content-width) * 2 - var(--grid-gap)) / 3) }
+}
+.article-simple h1 { margin-bottom: 32px }
 .article-simple .prose { margin-inline: 0 }
 @media (max-width: 680px) {
-  .button { font-size: 1rem; padding: 12px 21px }
-  .eyebrow { margin-bottom: 10px }
+  .eyebrow { margin-bottom: 12px }
   .section-label { gap: 10px }
   .section-label > .icon-disc { width: 42px; height: 42px }
   .section-label > .icon-disc svg { width: 24px }
   .row-between { gap: 10px }
-  .more { font-size: .94rem; gap: .35em }
-  .prose { font-size: 1.045rem }
-  .lead { line-height: 1.47 }
+  .more { font-size: var(--size-meta); gap: .35em }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important }

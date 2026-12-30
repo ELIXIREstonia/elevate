@@ -1,0 +1,306 @@
+---
+import { ArrowDown, Copy, Check } from '@lucide/astro';
+import '@fontsource-variable/montserrat';
+import Layout from '../../layouts/Layout.astro';
+import GridLines from '../../components/GridLines.astro';
+import { release } from '../../lib/site';
+
+export function getStaticPaths() {
+  return release ? [] : [{ params: { slug: undefined } }];
+}
+
+const samples = [
+  ['Home headline', 'type-display', 'Better data.'],
+  ['Page title', 'type-title', 'Research in practice'],
+  ['Section title', 'type-section', 'Our partners'],
+  ['Subheading', 'type-subhead', 'Work packages'],
+  ['Card title', 'type-card', 'Research and evidence'],
+  ['Introduction', 'lead', 'Three partners share a vision for better research data.'],
+  ['Article', 'prose', 'Data stewards help researchers plan, describe and share their data.'],
+  ['Body', '', 'Join a workshop at the University of Tartu.'],
+  ['Caption', 'note', 'Tartu, Estonia · 14 October 2027'],
+  ['Section label', 'eyebrow', 'Project outputs'],
+  ['Category', 'pill', 'Training'],
+];
+const palette = [
+  ['ink', 'Ink', 'Headings and navigation'],
+  ['body', 'Text', 'Running text'],
+  ['muted', 'Slate', 'Captions and dates'],
+  ['navy', 'Navy', 'Dark backgrounds'],
+  ['orange', 'Orange', 'Rules and highlights'],
+  ['action', 'Burnt orange', 'Links and buttons'],
+  ['pale', 'Ice', 'Light backgrounds'],
+  ['line', 'Mist', 'Borders and dividers'],
+];
+const faces = ['Figtree', 'Montserrat', 'Inter'];
+const guides = [['Cap height', 42], ['x-height', 92], ['Baseline', 217], ['Descender', 271]] as const;
+---
+<Layout title="Style guide" description="A live reference for ELEVATE-DM typography, layout, spacing and colour.">
+  <div class="wrap guide">
+    <div class="layout-grid intro">
+      <header>
+        <p class="eyebrow rule">ELEVATE-DM style guide</p>
+        <h1>Typography &amp; layout</h1>
+        <p class="lead">See how the website fits together. Resize the window to watch the type and columns change, or turn on the typography overlay on any page.</p>
+        <nav aria-label="Style guide sections">
+          <a href="#type">Type scale <ArrowDown size={16}/></a>
+          <a href="#grid">Grid &amp; spacing <ArrowDown size={16}/></a>
+          <a href="#colour">Colour <ArrowDown size={16}/></a>
+        </nav>
+      </header>
+      <figure class="specimen">
+        <svg viewBox="0 0 540 300" role="img" aria-label="A capital A and a lowercase g with the cap height, x-height, baseline and descender marked.">
+          <text id="glyphs" x="202" y="217" text-anchor="middle" class="type-title">A<tspan>g</tspan></text>
+          {guides.map(([label, y]) =>
+            <g transform={`translate(0 ${y})`} data-rule={label}>
+              <line x1="8" x2="397"/>
+              <circle cx="397" cy="0" r="3"/>
+              <text x="410" y="5">{label}</text>
+            </g>
+          )}
+        </svg>
+        <figcaption class="js-only" role="group" aria-label="Specimen typeface">
+          {faces.map((face, i) => <button type="button" aria-pressed={i===0 ? 'true':'false'}>{face}</button>)}
+        </figcaption>
+      </figure>
+    </div>
+
+    <section id="type" class="chapter">
+      <div class="chapter-title">
+        <h2><span>01</span>Type scale</h2>
+        <p class="note js-only" id="screen-width"></p>
+      </div>
+      <p class="chapter-intro">Montserrat introduces the project on the homepage. Figtree sets the page titles. Inter carries the rest, from section headings to captions.</p>
+      <div class="type-row labels js-only" aria-hidden="true">
+        <span>Role</span><span>Specimen</span><span>Family · weight</span><span>Size / line height</span>
+      </div>
+      <dl>
+        {samples.map(([role, style, text]) => <div class="type-row">
+          <dt>{role}</dt>
+          <dd><span class={style} data-sample>{text}</span></dd>
+          <dd class="face js-only"></dd>
+          <dd class="values js-only"></dd>
+        </div>)}
+      </dl>
+    </section>
+
+    <section id="grid" class="chapter">
+      <div class="chapter-title">
+        <h2><span>02</span>Grid &amp; spacing</h2>
+        <p class="note js-only" id="grid-size"></p>
+      </div>
+      <p class="chapter-intro">The content area holds up to 12 columns. It switches to eight on tablets and four on phones. Headings, cards and navigation share the same outer edges.</p>
+      <div class="diagram" aria-hidden="true">
+        <div class="underlay"><GridLines/></div>
+        <div class="layout-grid column-count">
+          {Array.from({length: 12}, (_, i) => <span>{String(i+1).padStart(2,'0')}</span>)}
+        </div>
+        <div class="layout-grid spans">
+          <span>Page width</span>
+          <span>½</span><span>½</span>
+          <span>⅓</span><span>⅓</span><span>⅓</span>
+          <span>¼</span><span>¼</span><span>¼</span><span>¼</span>
+        </div>
+      </div>
+      <div class="spacing">
+        <div>
+          <h3>Spacing rhythm</h3>
+          <p>Start with 4 px. Pair a label with its value using a small gap. Leave more space between sections. Line heights follow the same 4 px rhythm. The overlay marks every 8 px.</p>
+        </div>
+        <ul aria-label="Spacing examples">
+          {[4,8,12,16,24,32,48].map(n => <li><i style={`--steps:${n / 4}`}></i>{n} px</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section id="colour" class="chapter">
+      <div class="chapter-title">
+        <h2><span>03</span>Colour</h2>
+        <p class="note js-only" id="copy-status" role="status">Select a swatch to copy its hex value.</p>
+      </div>
+      <p class="chapter-intro">Navy gives text its structure. Bright orange draws attention to a detail. The deeper orange keeps links and button labels legible against white.</p>
+      <ul class="palette">
+        {palette.map(([token,name,use]) => <li>
+          <button type="button" class="swatch" style={`--colour:var(--${token})`} disabled>
+            <span class="paint" aria-hidden="true"></span>
+            <strong>{name}</strong>
+            <span class="hex js-only"></span>
+            <Copy size={14} class="js-only copy"/><Check size={16} class="done"/>
+            <span class="note">{use}</span>
+          </button>
+        </li>)}
+      </ul>
+    </section>
+  </div>
+</Layout>
+<script>
+  import { textMetrics, gridMetrics, hexColour } from '../../lib/type-metrics';
+
+  const glyphs = document.querySelector<SVGTextElement>('#glyphs')!;
+  const faces = document.querySelectorAll<HTMLButtonElement>('.specimen button');
+  const metrics = document.createElement('canvas').getContext('2d');
+  function setFace(index: number) {
+    faces.forEach((button, i) => button.setAttribute('aria-pressed', String(i===index)));
+    glyphs.setAttribute('class', ['type-title','type-display',''][index]);
+    if (!metrics) return;
+    const style = getComputedStyle(glyphs);
+    metrics.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
+    const cap = metrics.measureText('A').actualBoundingBoxAscent;
+    const height = metrics.measureText('x').actualBoundingBoxAscent;
+    const depth = metrics.measureText('g').actualBoundingBoxDescent;
+    document.querySelectorAll('[data-rule]').forEach((line, i) => {
+      line.setAttribute('transform', 'translate(0 ' + (217 + [-cap, -height, 0, depth][i]) + ')');
+    });
+  }
+  faces.forEach((button,i) => button.addEventListener('click', () => setFace(i)));
+
+  const grid = document.querySelector<HTMLElement>('.column-count')!;
+  const specimens = document.querySelectorAll<HTMLElement>('[data-sample]');
+  function refresh() {
+    const { width, gap, columns } = gridMetrics(grid);
+    document.getElementById('screen-width')!.textContent = 'Window width ' + window.innerWidth + ' px';
+    document.getElementById('grid-size')!.textContent = width + ' px wide · ' + columns + ' columns · ' + gap + ' px gaps';
+    for (const sample of specimens) {
+      const row = sample.closest('.type-row')!;
+      const { family, weight, size, leading } = textMetrics(sample);
+      row.querySelector('.face')!.textContent = family + ' · ' + weight;
+      row.querySelector('.values')!.textContent = size + ' / ' + leading + ' px';
+    }
+  }
+  refresh();
+  window.addEventListener('resize', refresh);
+  document.fonts.ready.then(() => {
+    refresh();
+    setFace([...faces].findIndex(button => button.getAttribute('aria-pressed') === 'true'));
+  });
+
+  const message = document.getElementById('copy-status')!;
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.swatch')) {
+    const hex = hexColour(getComputedStyle(button.querySelector('.paint')!).backgroundColor);
+    button.querySelector('.hex')!.textContent = hex;
+    button.disabled = false;
+    button.addEventListener('click', async () => {
+      document.querySelector('.swatch.copied')?.classList.remove('copied');
+      try {
+        await navigator.clipboard.writeText(hex);
+        button.classList.add('copied');
+        message.textContent = hex + ' copied.';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(button.querySelector('.hex')!);
+        window.getSelection()?.removeAllRanges();
+        window.getSelection()?.addRange(range);
+        message.textContent = 'Copy the selected value ' + hex + '.';
+      }
+    });
+  }
+</script>
+<style>
+  .guide { padding-block: 16px 32px }
+  .intro { align-items: center; padding-block: 20px 36px }
+  .intro header { grid-column: span 6 }
+  .intro h1 { margin-block: 20px 16px }
+  .intro .lead { max-width: 43ch }
+  .intro nav { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 24px }
+  .intro a { display: inline-flex; align-items: center; gap: 6px; color: var(--action); font-size: var(--size-meta); font-weight: 700; text-decoration: none; padding-block: 4px }
+  .intro a:hover { text-decoration: underline; text-underline-offset: .2em }
+  .specimen { container-type: inline-size; grid-column: span 6; background: var(--pale); padding: 16px 24px 20px; border-radius: 16px }
+  .specimen svg { width: 100%; margin-inline: auto; max-width: 530px }
+  #glyphs { fill: var(--ink); font-size: 250px; letter-spacing: -.025em }
+  #glyphs tspan { fill: var(--orange) }
+  [data-rule] { fill: var(--muted); font-weight: 600; font-size: 16px }
+  [data-rule] line { stroke: #52779a; stroke-width: 1; stroke-dasharray: 4 4 }
+  [data-rule="Baseline"] line { stroke: var(--ink); stroke-dasharray: none }
+  [data-rule] circle { fill: var(--ink) }
+  .specimen figcaption { display: flex; align-items: center; gap: 4px; justify-content: center; margin-top: 8px }
+  .specimen button { font-size: var(--size-meta); font-weight: 600; color: var(--muted); border-radius: 20px; padding: 6px 16px }
+  .specimen button:hover { background: white }
+  .specimen button[aria-pressed=true] { color: white; background: var(--ink) }
+  .chapter { padding-top: 32px; border-top: 1px solid var(--ink) }
+  .chapter + .chapter { margin-top: var(--space) }
+  .chapter-title { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px }
+  .chapter-title h2 { display: flex; align-items: baseline; gap: 16px }
+  .chapter-title h2 span { color: var(--action); font-size: var(--size-reading); font-weight: 700; letter-spacing: 0 }
+  .chapter-intro { max-width: 68ch; margin-block: 12px 24px }
+  .chapter .note, .type-row, .diagram, .spacing ul { font-variant-numeric: tabular-nums }
+  .type-row {
+    display: grid; align-items: center; column-gap: var(--grid-gap);
+    grid-template-columns: 2fr 6fr 2fr 2fr; padding-block: 20px; border-top: 1px solid var(--line);
+  }
+  .type-row dt, .face, .values, .type-row.labels { font-size: var(--size-meta) }
+  .type-row dt { font-weight: 600 }
+  .type-row dd { min-width: 0 }
+  .type-row dd span:not(.pill) { display: block; margin: 0 }
+  .type-row.labels { color: var(--muted); font-weight: 600; border: 0; padding-block: 8px 12px }
+  .type-row > :last-child { text-align: right }
+  .face,.values { color: var(--muted) }
+  .diagram { position: relative; isolation: isolate; padding-block: 8px 24px; text-align: center; color: var(--ink); font-size: var(--size-meta); font-weight: 600 }
+  .underlay { position: absolute; inset: 0; z-index: -1 }
+  .column-count span { padding-bottom: 16px }
+  .spans { row-gap: 12px }
+  .spans span { grid-column: span 3; background: #c8dff7; padding: 8px; border-radius: 4px }
+  .spans span:nth-child(-n+6) { grid-column: span 4; background: #a4caef }
+  .spans span:nth-child(-n+3) { grid-column: span 6; background: var(--navy); color: white }
+  .spans span:first-child { grid-column: 1 / -1; background: var(--ink) }
+  .spacing { display: flex; gap: var(--grid-gap); justify-content: space-between; align-items: center; margin-top: 32px }
+  .spacing p { max-width: 48ch; margin-top: 8px }
+  .spacing ul { flex: 1; display: flex; justify-content: space-between; gap: 4px; max-width: 560px; list-style: none; padding: 0; font-size: var(--size-meta) }
+  .spacing li { min-width: 40px; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: flex-end; white-space: nowrap }
+  .spacing i { width: 24px; height: calc(var(--unit) * var(--steps)); background: var(--orange) }
+  .palette { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 28px var(--grid-gap); list-style: none; padding: 0 }
+  .swatch { display: grid; align-items: center; grid-template-columns: 1fr auto auto; gap: 4px 8px; width: 100%; text-align: left; border-radius: 8px }
+  .swatch .paint { grid-column: 1/-1; background: var(--colour); height: 96px; border-radius: 8px; margin-bottom: 8px }
+  .swatch .note { grid-column: 1/-1 }
+  .swatch .hex { font-size: var(--size-meta); color: var(--muted); user-select: text }
+  .swatch:hover .hex { text-decoration: underline; text-underline-offset: .2em }
+  .swatch .done, .swatch.copied .copy { display: none }
+  .swatch.copied .done { display: block }
+  @container (max-width: 425px) {
+    [data-rule] { font-size: 21px }
+  }
+  @container (max-width: 300px) {
+    [data-rule] { font-size: 23px }
+  }
+  @media(max-width: 1000px) {
+    .intro header, .specimen { grid-column: span 4 }
+    .specimen { padding: 12px }
+    .intro nav { gap: 4px 16px }
+    .specimen button { padding: 6px 12px }
+    .type-row { grid-template-columns: 1fr 3fr 1.25fr 1.1fr }
+    .column-count span:nth-child(n+9), .spans span:nth-child(n+4):nth-child(-n+6) { display: none }
+    .spans span:nth-child(n+2) { grid-column: span 4 }
+    .spans span:nth-child(n+7) { grid-column: span 2 }
+    .palette { grid-template-columns: repeat(2, minmax(0,1fr)) }
+    .spacing { align-items: stretch; flex-direction: column }
+  }
+  @media(max-width: 760px) {
+    .intro { padding-block: 8px 24px; row-gap: 24px }
+    .intro nav { margin-top: 16px }
+    .specimen button { padding: 6px 10px }
+    .chapter { padding-top: 24px }
+    .chapter-title { flex-direction: column }
+    .chapter-title h2 { gap: 12px }
+    .type-row.labels { display: none }
+    .type-row { grid-template-columns: auto 1fr; gap: 8px; padding-block: 16px }
+    .type-row dt, .type-row dd:first-of-type { grid-column: 1/-1 }
+    .type-row dt { color: var(--action) }
+    .type-row dd:first-of-type { margin-bottom: 4px }
+    .column-count span:nth-child(n+5) { display: none }
+    .spans span:nth-child(n+2) { grid-column: span 2 }
+    .spans span:nth-child(n+7) { grid-column: span 1 }
+    .spacing ul { font-size: var(--size-label) }
+    .spacing li { min-width: 0 }
+    .swatch { font-size: var(--size-meta); grid-template-columns: 1fr auto }
+    .swatch strong { grid-column: 1 / -1 }
+    .swatch .paint { height: 72px }
+    .swatch .hex { font-size: var(--size-label) }
+  }
+  @media(max-width: 425px) {
+    .intro a :global(svg) { display: none }
+    .intro a { text-decoration: underline; text-underline-offset: .2em }
+  }
+  @media(max-width: 380px) {
+    .intro nav { gap: 4px 12px }
+    .specimen button, .intro a, .face, .values { font-size: var(--size-label) }
+  }
+</style>

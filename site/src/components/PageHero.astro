@@ -4,9 +4,9 @@ import Architecture, {type Props as ArchitectureProps} from './Architecture.astr
 interface Props { data: CollectionEntry<'pages'>['data']; scene: NonNullable<ArchitectureProps['scene']> }
 const { data, scene } = Astro.props;
 ---
-<section class:list={['page-hero',scene]}>
+<section class:list={['page-hero','layout-grid',scene]}>
   <div class="page-copy">
-    <p class:list={['eyebrow',{rule:scene==='news'||scene==='outputs'}]}>{data.label}</p>
+    <p class="eyebrow rule">{data.label}</p>
     <h1>{data.title}</h1>
     <p class="lead">{data.intro}</p>
     {Astro.slots.has('default') && <div class="chips"><slot/></div>}
@@ -17,53 +17,28 @@ const { data, scene } = Astro.props;
   </div>
 </section>
 <style>
-  .page-hero { display: grid; align-items: center; grid-template-columns: 43.5% 56.5%; position: relative; margin-top: 0 }
-  .art { position: relative; width: 109.7%; container-type: inline-size }
-  .art p { position: absolute; top: 54%; left: 64.3%; transform: translateY(-50%); color: var(--ink); width: 31%; font-size: 2.58cqw; text-transform: uppercase; line-height: 1.17; font-weight: 730; letter-spacing: -.006em }
-  .art p::after { content: ''; display: block; width: 8.5cqw; height: max(2px,.72cqw); background: var(--orange); margin-top: 1.85cqw; border-radius: 2px }
+  .page-hero { align-items: center; position: relative; padding-top: 16px }
+  .page-copy, .art { grid-row: 1; container-type: inline-size; position: relative }
+  .page-copy { grid-column: 1 / 7; z-index: 1; padding-block: 12px }
+  .art { grid-column: 7 / -1 }
+  .art p {
+    position: absolute; top: 55%; left: 64%; transform: translateY(-50%); color: var(--ink);
+    width: 35%; font-size: 2.55cqw; text-transform: uppercase; line-height: 1.32; font-weight: 700; letter-spacing: .025em;
+  }
+  .art p::after { content: ''; display: block; width: 9cqw; height: max(2px,.65cqw); background: var(--orange); margin-top: 2cqw; border-radius: 2px }
   .art span { display: block }
-  .about .art p { top: 55% }
-  .people .art p { top: 57%; line-height: 1.36; font-size: 2.58cqw; letter-spacing: .018em; font-weight: 655 }
-  .people .art p::after { width: 9.9cqw }
-  .news .art p { top: 55.65%; left: 67.7%; line-height: 1.47; letter-spacing: .075em; font-size: 2.67cqw; font-weight: 505 }
-  .outputs .art p { top: 57.5%; left: 69.5%; width: 29%; line-height: 1.45; letter-spacing: .118em; font-weight: 690 }
-  .news .art p::after, .outputs .art p::after { width: 10.85cqw }
-  .page-copy { position: relative; z-index: 1; padding-block: 8px; width: 98% }
-  .eyebrow { margin-bottom: 6px; line-height: 1.25 }
-  .eyebrow.rule { margin-bottom: clamp(18px,2.4vw,36px); letter-spacing: .11em }
-  .eyebrow.rule::after { margin-top: 13px }
-  h1 { white-space: pre-line; font-size: clamp(1.95rem,3.34vw,2.86rem); line-height: .99; letter-spacing: -.007em; text-wrap: balance; font-weight: 805 }
-  .lead { max-width: 57ch; margin-top: 10px; font-size: clamp(1rem,1.45vw,1.2rem); line-height: 1.21; font-weight: 485; letter-spacing: -.019em }
-  .chips { margin-top: 14px; gap: clamp(6px,.93vw,14px); width: 112% }
-  .chips :global(.chip) { font-size: clamp(.85rem,1.32vw,1.02rem); line-height: 1.25 }
-  .chips :global(.chip:not(.fact)) { padding: .33em .83em }
-  .people .page-copy { width: 108% }
-  .people h1 { font-size: clamp(2.07rem,3.68vw,3.15rem); line-height: 1.075; letter-spacing: -.019em; font-weight: 825 }
-  .people .eyebrow, .news .eyebrow { font-size: clamp(.93rem,1.57vw,1.14rem); font-weight: 730; letter-spacing: .085em }
-  .people .chips { width: 119% }
-  .news .page-copy { width: 104% }
-  .news h1 { font-size: clamp(2.14rem,4.4vw,3.77rem); line-height: 1.135; letter-spacing: -.034em; font-weight: 755 }
-  .news .lead, .outputs .lead { font-size: clamp(1.035rem,1.51vw,1.23rem); line-height: 1.36; margin-top: 15px }
-  .outputs .page-copy { width: 117% }
-  .outputs h1 { font-size: clamp(1.8rem,3.85vw,3.29rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 790 }
-  .outputs .lead { line-height: 1.27 }
-  @media(min-width: 761px) and (max-width: 980px) {
-    .chips { width: 118%; gap: 5px }
-    .chips :global(.chip) { font-size: .79rem }
-    .chips :global(.chip:not(.fact)) { padding-inline: .62em }
-    .lead { font-size: .96rem }
-    .page-copy { padding-top: 14px }
+  .news .art p, .outputs .art p { left: 66%; top: 57%; width: 33% }
+  h1 { white-space: pre-line }
+  .lead { max-width: 45ch; margin-top: 16px }
+  .chips { margin-top: 16px }
+  @media(max-width: 1000px) {
+    .page-copy { grid-column: 1 / 5 }
+    .art { grid-column: 5 / -1 }
   }
   @media(max-width: 760px) {
-    .page-hero { display: block; margin-top: 18px }
-    .page-hero .page-copy, .page-hero .chips { width: 100%; padding: 0 }
-    .page-hero .eyebrow { margin-bottom: 11px }
-    .page-hero .lead { font-size: 1.045rem; line-height: 1.36; margin-top: 13px }
-    .art { width: 100%; max-width: 520px; margin: 20px auto 0 }
-    .page-hero .art p { font-size: 2.84cqw }
-    .page-hero .chips { gap: 7px }
-    .page-hero h1 { font-size: clamp(2rem,7.88vw,2.8rem); line-height: 1.08; text-wrap: balance }
-    .outputs .page-copy { container-type: inline-size }
-    .outputs h1 { font-size: clamp(1.375rem,min(7.44vw,8.5cqw),2.8rem) }
+    .page-hero { row-gap: 20px; padding-top: 24px }
+    .page-copy, .art { grid-column: 1 / -1; grid-row: auto; padding: 0 }
+    .art { width: 100%; max-width: 520px; margin-inline: auto }
+    .art p { font-size: 2.8cqw }
   }
 </style>

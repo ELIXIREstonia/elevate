@@ -55,6 +55,35 @@ test('all pages have working local links, anchor targets and images, and load wi
   expect(fs.existsSync(path.join('dist','404.html'))).toBe(true);
 });
 
+test('header and footer layout and typography match on every page', async ({page})=>{
+  const measure = async (route:string) => {
+    await page.goto(route);
+    return page.evaluate(async () => {
+      const logos = Array.from(document.querySelectorAll<HTMLImageElement>('.footer img'));
+      for (const logo of logos) logo.loading = 'eager';
+      await Promise.all(logos.map(logo => logo.decode()));
+      await document.fonts.ready;
+      const selectors = [
+        '.site-header', '.site-header .brand svg', '.site-header .brand strong', '.site-header .brand small',
+        '.site-nav a', '.search-trigger', '.contact-button',
+        '.footer', '.footer .brand strong', '.footer h2', '.footer-about p', '.footer .mail', '.footer-base',
+      ];
+      return Object.fromEntries(selectors.map(selector => {
+        const element = document.querySelector(selector);
+        if (!element) return [selector, null];
+        const {x, width, height} = element.getBoundingClientRect();
+        const {fontFamily, fontSize, fontWeight, lineHeight} = getComputedStyle(element);
+        // Fractional page positions can introduce floating-point noise in DOMRect heights.
+        return [selector, {x, width, height: height.toFixed(2), fontFamily, fontSize, fontWeight, lineHeight}];
+      }));
+    });
+  };
+  const home = await measure('./');
+  for (const route of routes) {
+    if (route !== './') expect(await measure(route), route).toEqual(home);
+  }
+});
+
 test('responsive layouts have no horizontal overflow', async ({page},testInfo)=>{
   test.setTimeout(220000);
   const errors: string[] = [];
@@ -94,6 +123,9 @@ test('automated accessibility checks across page layouts and search',async({page
   await page.setViewportSize({width:375,height:740});
   await page.goto('./');
   await audit('home mobile');
+  await page.locator('#show-type').click();
+  await audit('typography inspector');
+  await page.locator('#close-type').click();
   await page.locator('.menu-button').click();
   await audit('open menu');
   await page.locator('.search-trigger').click();

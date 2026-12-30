@@ -80,6 +80,8 @@ author:
 Test article body.\n`);
   run(['node_modules/astro/bin/astro.mjs','build']);
   await checkPaths(file('dist'), prefix, true);
+  assert.match(await read('dist/style-guide/index.html'), /data-sample/);
+  assert.match(await read('dist/index.html'), /Show typography overlay/);
   const calendar = await read('dist/events/index.html');
   assert.match(calendar,/Test ongoing activity[\s\S]+Past events[\s\S]+Test past activity/);
   const event = await read('dist/events/hosting-check-live/index.html');
@@ -109,6 +111,10 @@ Test article body.\n`);
   await checkPaths(file('dist-release'), prefix);
   const names = await readdir(file('dist-release'),{recursive:true});
   assert.ok(names.includes('events/hosting-check-live/index.html'));
+  assert.ok(!names.some(n=>n.startsWith('style-guide/')), 'The style guide is preview-only');
+  for (const name of names.filter(n=>/\.(html|js)$/.test(n))) {
+    assert.doesNotMatch(await read('dist-release/'+name), /style-guide\/|show-type|id="type-tools"|Show typography overlay|elevate:typography|#glyphs/, name);
+  }
   assert.ok(!names.includes('events/hosting-check/index.html'));
   assert.ok(!names.some(n=>/sample-\d\d\./.test(n)),'Preview portraits must stay out of public assets');
   const index = await read('dist-release/search-index.json');

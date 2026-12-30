@@ -8,6 +8,14 @@
 
 Everything on this branch is publicly readable. The preview includes drafts and examples in the pages and search index. The banner identifies the site as a work in progress. Search engines are asked to skip the pages. Keep confidential files, comparison screenshots and the design PDF outside Git.
 
+## Reviewing typography
+
+Select **Style guide** in the work-in-progress banner for live type samples, column widths, spacing and colours. Resize the window to see the measurements change. Select a colour to copy its hex value.
+
+On any preview page, select **Show typography overlay**. Point to text, tap it or focus a link to inspect its typeface, weight, size, line height, letter spacing and colour. Toggle columns and baseline lines independently. The arrow moves the inspector between the top and bottom of the window. Press Escape to close it. The preview remembers the overlay settings in the current tab.
+
+The site and guide share [the same type, colour and spacing rules](src/styles/foundations.css). The guide and inspector are excluded from release pages.
+
 ## Local development
 
 Use Node 24 and the checked-in lockfile. The following example sets up a Podman container from this directory. The Playwright image matches the browser test dependencies.
@@ -39,7 +47,7 @@ Run the following inside the container with `podman exec elevate-dev` or in an e
 | `npm run build` | A preview in `dist/` containing draft and example content, a visible notice and indexing restrictions |
 | `npm run build:release` | A separate static build in `dist-release/` with reviewed content only. This command never uploads anything. |
 
-Browser automation complements a manual check of real text, captions, portraits, contrast and keyboard focus at the target screen sizes. The desktop layout follows the concept. Narrow screens stack the panels and present the diagram as a readable list. The site hosts three variable fonts locally. Montserrat is used for the homepage headline, Figtree for titles on inner pages and Inter for navigation and running text, including an italic face for quotations. The typefaces are visual matches estimated from the flattened design. The desktop reference width is 1,100 pixels.
+Browser automation complements a manual check of real text, captions, portraits, contrast and keyboard focus at the target screen sizes. Narrow screens stack the panels and present the diagram as a readable list. The site hosts three variable fonts locally. Montserrat is used for the homepage headline, Figtree for titles on inner pages and Inter for navigation and running text, including an italic face for quotations.
 
 ## Future release
 

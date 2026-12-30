@@ -20,10 +20,10 @@ const nodes = [
     <p>{diagram.description}</p>
   </div>
   <div class="network">
-    <svg viewBox="0 0 765 513" fill="none" stroke="#ff7600" stroke-width="2.85" aria-hidden="true">
+    <svg viewBox="0 0 765 513" fill="none" stroke="var(--orange)" stroke-width="2.85" aria-hidden="true">
       <defs>
         <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse" markerUnits="strokeWidth">
-          <path d="M1.8 .7 5 3 1.8 5.3" fill="none" stroke="#ff7600" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M1.8 .7 5 3 1.8 5.3" fill="none" stroke="var(--orange)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
         </marker>
       </defs>
       <g marker-end="url(#arrow)">
@@ -58,19 +58,17 @@ const nodes = [
   </div>
 </section>
 <style>
-  .diagram { display: grid; grid-template-columns: 23.8% 1fr; gap: 11px; align-items: start; margin-top: 16px; background: radial-gradient(ellipse at 63% 41%,white,#f0f7fe 74%); padding: 1.35% 1.1% .85% 2.2% }
-  .eyebrow { font-size: clamp(.76rem,1.22vw,1.03rem); letter-spacing: .075em; margin: .85vw 0 24px }
-  .eyebrow::after { margin-top: 14px }
-  .explanation h2 { font-size: clamp(1.67rem,2.95vw,2.5rem); line-height: 1.11; text-wrap: pretty }
-  .explanation p:last-child { margin-top: 20px; font-size: clamp(1rem,1.54vw,1.25rem); line-height: 1.27; max-width: 24ch }
+  .diagram { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2.4fr); gap: 16px; align-items: center; padding: var(--grid-gap); background: radial-gradient(ellipse at 63% 41%,white,#f0f7fe 74%) }
+  .explanation h2 { font-size: var(--size-subhead) }
+  .explanation p:last-child { margin-top: 16px; max-width: 32ch }
   .network { width: 100%; aspect-ratio: 765/513; position: relative; container-type: inline-size; max-width: 940px; margin-inline: auto }
   .network > svg { position: absolute; inset: 0; width: 100%; height: 100% }
   ul { list-style: none; padding: 0 }
   /* Percentages align live text boxes to the arrows in the 765 × 513 artwork. */
   li { display: flex; align-items: center; gap: 2.25cqw; position: absolute; padding: 0 2.5cqw; border-radius: 100px; background: white; color: var(--ink) }
   li :global(svg) { width: 6.4cqw; height: auto }
-  li h3 { font-family: inherit; font-size: 2.39cqw; font-weight: 795; line-height: 1.13; letter-spacing: -.037em }
-  li p { margin-top: .57cqw; font-size: 1.93cqw; font-weight: 475; line-height: 1.17; letter-spacing: -.022em }
+  li h3 { font-family: inherit; font-size: 2.39cqw; font-weight: 800; line-height: 1.13; letter-spacing: -.037em }
+  li p { margin-top: .57cqw; font-size: 1.93cqw; font-weight: 500; line-height: 1.17; letter-spacing: -.022em }
   .research { background: linear-gradient(138deg,#e4f0ff,#dcecff); left: 4.84%; top: 3.12%; width: 39.1%; height: 18.91%; padding-left: 4.2cqw }
   .research :global(svg),.institutions :global(svg) { color: #006fbb }
   .training { background: linear-gradient(134deg,#ebfbf0,#def6ec); left: 58.95%; top: 3.12%; width: 38.43%; height: 19.49%; padding-left: 4.6cqw }
@@ -90,14 +88,8 @@ const nodes = [
   @media(min-width: 751px) {
     .people::before { content: ''; position: absolute; z-index: -1; top: -29%; left: 24%; width: 52%; height: 76%; background: white; border-radius: 50% }
   }
-  @media(min-width: 976px) {
-    .diagram { margin-inline: -2.35% }
-    .network { align-self: center }
-    .eyebrow { width: 117% }
-  }
-  @media(max-width: 975px) {
-    .diagram { grid-template-columns: 1fr; gap: 22px; padding: 22px; margin-top: 29px }
-    .eyebrow { margin: 0 0 16px }
+  @media(max-width: 1000px) {
+    .diagram { grid-template-columns: minmax(0,1fr); gap: var(--grid-gap) }
     .explanation p:last-child { max-width: 70ch; margin-top: 12px }
   }
   @media(max-width: 750px) {
@@ -106,8 +98,8 @@ const nodes = [
     ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 10px }
     .network li { position: static; width: auto; height: auto; flex-direction: row; align-items: center; justify-content: flex-start; text-align: left; gap: 14px; padding: 14px; border-radius: 14px }
     .network li :global(svg) { width: 32px }
-    .network h3 { font-size: 1.07rem }
-    .network li p { font-size: .96rem; letter-spacing: -.01em; margin-top: 4px; line-height: 1.25; text-wrap: pretty }
+    .network h3 { font-size: var(--size-reading) }
+    .network li p { font-size: var(--size-body); letter-spacing: 0; margin-top: 4px; line-height: 1.5; text-wrap: pretty }
     .explanation p:last-child { font-size: 1rem }
   }
 </style>

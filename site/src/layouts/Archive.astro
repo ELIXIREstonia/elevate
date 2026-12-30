@@ -47,11 +47,10 @@ const {title,filters} = Astro.props;
   window.addEventListener('pageshow',applyFilter);
 </script>
 <style>
-  .heading { flex-wrap: wrap; margin-block: 36px }
-  h1 { font-size: clamp(2.2rem,4vw,3.15rem) }
+  .heading { flex-wrap: wrap; margin-block: 32px }
   label { font-weight: 600; display: flex; align-items: center; gap: 12px }
   select { border-radius: 12px; padding: 9px 14px; color: var(--ink); border: 1px solid #8199ae; background-color: white }
-  #archive :global(section + section) { margin-top: 40px }
-  #archive :global(h2) { margin-bottom: 21px; font-size: 1.65rem }
+  #archive :global(section + section) { margin-top: var(--space) }
+  #archive :global(h2) { margin-bottom: 20px; font-size: var(--size-subhead) }
   #archive :global([data-type] article) { height: 100% }
 </style>

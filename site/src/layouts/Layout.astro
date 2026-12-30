@@ -11,6 +11,7 @@ import Brand from '../components/Brand.astro';
 import Search from '../components/Search.astro';
 import Logos from '../components/Logos.astro';
 import SocialLinks from '../components/SocialLinks.astro';
+import PreviewTools from '../components/PreviewTools.astro';
 import { setting } from '../lib/content';
 import { url, navigation, release } from '../lib/site';
 interface Props {
@@ -23,7 +24,6 @@ const {title,section,description,editFile} = Astro.props;
 const repo = 'https://github.com/ELIXIREstonia/elevate';
 const editPath = editFile?.split('/').map(encodeURIComponent).join('/');
 const site = await setting();
-const showContact = section !== 'Home' && section !== 'About';
 ---
 <!doctype html>
 <html lang="en">
@@ -45,8 +45,10 @@ const showContact = section !== 'Home' && section !== 'About';
       <span>Profiles, events and results include examples</span>
       {editPath && <a href={`${repo}/edit/preview/site/${editPath}`}><Pencil size={12}/>Edit page</a>}
       <a href={`${repo}/blob/preview/site/content/README.md`}>Editing guide</a>
+      <a href={url('style-guide/')}>Style guide</a>
+      <PreviewTools/>
     </aside>}
-    <header class:list={['site-header', 'wrap', { 'with-contact': showContact }]}>
+    <header class="site-header wrap">
       <Brand tagline={site.tagline}/>
       <nav class="site-nav" aria-label="Main" id="navigation">
         {navigation.map(({path,label}) => (
@@ -56,14 +58,14 @@ const showContact = section !== 'Home' && section !== 'About';
       </nav>
       <div class="header-actions">
         <Search/>
-        {showContact && <a class="button compact contact-button" href="#contact">Get in touch <ArrowRight size={17}/></a>}
+        <a class="button compact contact-button" href="#contact">Get in touch <ArrowRight size={17}/></a>
         <button type="button" class="icon-button menu-button js-only" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation">
           <Menu/><X/>
         </button>
       </div>
     </header>
     <main id="main" tabindex="-1"><slot/></main>
-    <footer class:list={['footer',{compact:showContact}]}>
+    <footer class="footer">
       <div class="wrap">
         <div class="footer-top">
           <div class="footer-about">
@@ -84,7 +86,7 @@ const showContact = section !== 'Home' && section !== 'About';
         </div>
         <div class="footer-base">
           <div class="funded">
-            <img src={url('identity/funded-by-eu-white.png')} alt="Funded by the European Union" width="227" height="51" loading="lazy"/>
+            <img src={url('identity/funded-by-eu-white.png')} alt="Funded by the European Union" width="4125" height="919" loading="lazy"/>
           </div>
           <p class="funding-copy">ELEVATE-DM is funded through the European Union’s Horizon Europe programme. {site.grant ? 'Grant agreement No. '+site.grant : 'Grant agreement number pending confirmation.'}</p>
           <nav aria-label="Information">

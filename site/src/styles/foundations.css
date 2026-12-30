@@ -1,0 +1,101 @@
+/* Shared by the site, the live specimens and the preview grid. */
+:root {
+  --ink: #06193e;
+  --body: #152b50;
+  --muted: #435b78;
+  --navy: #052d50;
+  --paper: #ffffff;
+  --pale: #edf6ff;
+  --line: #d6e4f2;
+  --orange: #ff6d00;
+  --action: #bf4300;
+  --hover: #983400;
+  --focus: #006abb;
+
+  --font-body: 'Inter Variable', Arial, sans-serif;
+  --font-title: 'Figtree Variable', var(--font-body);
+  --font-display: 'Montserrat Variable', var(--font-body);
+  --size-display: clamp(2rem, 4vw, 3.5rem);
+  --size-title: clamp(1.6875rem, 3.55vw, 3rem);
+  --size-section: clamp(1.75rem, 2.85vw, 2.25rem);
+  --size-subhead: clamp(1.25rem, 2vw, 1.5rem);
+  --size-lead: clamp(1.125rem, 1.75vw, 1.25rem);
+  --size-card: 1.25rem;
+  --size-reading: 1.125rem;
+  --size-body: 1rem;
+  --size-meta: .875rem;
+  --size-label: .75rem;
+
+  --unit: 4px;
+  --baseline: calc(2 * var(--unit));
+  --columns: 12;
+  --grid-gap: calc(6 * var(--unit));
+  --space: calc(12 * var(--unit));
+  --gutter: clamp(20px, 5vw, 78px);
+  --max: 1232px;
+  --content-width: min(var(--max), 100% - var(--gutter) * 2);
+  --radius: 12px;
+}
+@media (max-width: 1000px) {
+  :root {
+    --columns: 8;
+    --grid-gap: calc(5 * var(--unit));
+    --space: calc(10 * var(--unit));
+    --size-card: 1.125rem;
+    --size-section: 1.625rem;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --columns: 4;
+    --grid-gap: calc(4 * var(--unit));
+    --space: calc(8 * var(--unit));
+    --size-display: clamp(1.875rem, 8.6vw, 3rem);
+    --size-title: clamp(1.375rem, 7vw, 2.5rem);
+    --size-section: clamp(1.25rem, 6.1vw, 1.875rem);
+    --size-subhead: clamp(1.125rem, 5vw, 1.25rem);
+    --size-reading: 1.0625rem;
+  }
+}
+
+.wrap, .article-simple { width: var(--content-width); margin-inline: auto }
+.layout-grid { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); column-gap: var(--grid-gap) }
+.section { margin-block-start: var(--space) }
+strong, b { font-weight: 700 }
+
+/* Sample classes let the guide use the same rules without changing its heading order. */
+h1, h2, h3, h4, .type-title, .type-section, .type-subhead, .type-card, .type-display {
+  color: var(--ink); text-wrap: pretty; overflow-wrap: anywhere;
+}
+h1, .type-title {
+  font: 800 var(--size-title)/1.08 var(--font-title);
+  letter-spacing: -.025em; text-wrap: balance;
+}
+.type-display {
+  font: 750 var(--size-display)/1.06 var(--font-display);
+  letter-spacing: -.025em; text-wrap: balance;
+}
+h2, .type-section { font: 750 var(--size-section)/1.15 var(--font-body); letter-spacing: -.028em }
+h3, .type-subhead { font: 750 var(--size-subhead)/1.2 var(--font-body); letter-spacing: -.02em }
+h4, .type-card, .link-card h3, .result-card h3, .themes h3 {
+  font: 700 var(--size-card)/1.25 var(--font-body); letter-spacing: -.02em;
+}
+.lead { font: 400 var(--size-lead)/1.4 var(--font-body); color: var(--body); letter-spacing: -.01em }
+.eyebrow {
+  font: 750 var(--size-meta)/1.43 var(--font-body); color: var(--ink);
+  letter-spacing: .12em; text-transform: uppercase; margin-bottom: 16px;
+}
+.prose { font-size: var(--size-reading); line-height: 1.55; max-width: 68ch; overflow-wrap: anywhere }
+.note { font-size: var(--size-meta); line-height: 1.43; color: var(--muted) }
+
+/* Follow the spacing scale while allowing the type to grow with the reader's settings. */
+@supports (line-height: round(1em, 4px)) {
+  h1, .type-title { line-height: round(1.1em, var(--unit)) }
+  .type-display { line-height: round(1.06em, var(--unit)) }
+  h2, .type-section { line-height: round(1.15em, var(--unit)) }
+  h3, .type-subhead { line-height: round(1.2em, var(--unit)) }
+  h4, .type-card, .link-card h3, .result-card h3, .themes h3 { line-height: round(1.25em, var(--unit)) }
+  .lead { line-height: round(1.4em, var(--unit)) }
+  .prose { line-height: round(1.55em, var(--unit)) }
+  .note, .eyebrow { line-height: round(1.43em, var(--unit)) }
+}

@@ -2,65 +2,61 @@
 .flag.EE { background: linear-gradient(#0072ce 33.333%, #121314 33.333% 66.667%, white 66.667%) }
 .flag.FI { background: linear-gradient(90deg, transparent 30%, #003580 30% 47%, transparent 47%), linear-gradient(white 37%, #003580 37% 63%, white 63%) }
 .flag.NL { background: linear-gradient(#ae1c28 33.333%,white 33.333% 66.667%,#21468b 66.667%) }
-.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(17px,2vw,28px) }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--grid-gap) }
 .link-card, .result-card, .person-card {
   position: relative; border: 1px solid var(--line); border-radius: var(--radius); background: white;
   min-width: 0; box-shadow: 0 2px 6px #003d7806;
 }
 .link-card { transition: box-shadow .22s, border-color .22s; color: var(--ink) }
-.link-card h3 { font-size: clamp(1.09rem,1.63vw,1.35rem); font-weight: 710; line-height: 1.21; letter-spacing: -.024em; text-wrap: pretty }
 .link-card h3 a { text-decoration: none }
 .link-card h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius) }
 .link-card h3 a:focus-visible { outline: none }
-.link-card:focus-within { outline: 3px solid #006abb; outline-offset: 3px }
+.link-card:focus-within { outline: 3px solid var(--focus); outline-offset: 3px }
 .link-card:hover { border-color: #9fbfdc; box-shadow: 0 5px 15px #082c5010 }
 .link-card:hover h3 a { color: #154e87 }
 .link-card:hover .more svg { transform: translateX(3px) }
 .news-card { display: flex; flex-direction: column }
 .card-photo { border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; overflow: hidden; aspect-ratio: 2.08; width: 100%; background: var(--pale); display: grid; place-items: center }
 .card-photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center; grid-area: 1/1; align-self: stretch }
-.news-copy { padding: clamp(15px,1.55vw,22px); display: flex; flex-direction: column; flex: 1; align-items: flex-start }
-.news-card p { color: var(--body); line-height: 1.34; margin-top: 9px; font-size: clamp(.94rem,1.35vw,1.04rem); letter-spacing:-.006em }
+.news-copy { padding: 20px; display: flex; flex-direction: column; flex: 1; align-items: flex-start }
+.news-card p { color: var(--body); line-height: 1.5; margin-top: 8px; font-size: var(--size-body) }
 .card-meta { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap; margin-bottom: 10px }
-.card-meta time { color: var(--muted); font-weight: 650; font-size: .85rem }
+.card-meta time { color: var(--muted); font-weight: 600; font-size: var(--size-meta) }
 .news-card .more { margin-top: auto; padding-top: 14px; min-height: 0 }
 .home-news .card-photo { aspect-ratio: 2.36 }
-.home-news .news-copy { padding: 10px clamp(12px,1.3vw,18px) 12px }
-.home-news .news-card h3 { font-size: clamp(1.02rem,1.58vw,1.25rem); font-weight: 720; line-height: 1.16 }
-.home-news .news-card p { margin-top: 7px; font-size: clamp(.89rem,1.29vw,1.01rem); line-height: 1.23 }
-.home-news .card-meta { margin-bottom: 6px }
-.home-news .card-meta time { font-size: .79rem }
-.home-news .pill { font-size: .68rem; padding-block: .26em }
-.home-news .news-card .more { padding-top: 8px }
-.event-card { padding: clamp(20px,2.2vw,30px); display: flex; flex-direction: column; gap: 22px }
+.home-news .news-copy { padding: 12px; container-type: inline-size }
+.home-news .news-card h3, .condensed .event-copy h3 { font-size: var(--size-reading) }
+.home-news .news-card p { font-size: var(--size-meta); line-height: 1.43 }
+.home-news .card-meta { gap: 4px; margin-bottom: 8px }
+@container (max-width: 199px) {
+  .home-news .card-meta { flex-direction: column; align-items: flex-start }
+}
+.home-news .card-meta time { font-size: var(--size-label) }
+.home-news .news-card .more { padding-top: 12px }
+.event-card { padding: var(--grid-gap); display: flex; flex-direction: column; gap: 20px }
 .date-block { font-variant-numeric: tabular-nums; display: flex; flex-direction: column; flex: none; line-height: 1.15; gap: 3px; white-space: nowrap; color: var(--ink) }
-.date-block strong { font-family: var(--display); font-weight: 765; font-size: clamp(1.65rem,2.65vw,2.25rem); letter-spacing: -.035em }
-.date-block span { font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 680 }
-.date-block.long strong, .date-block.long span { font-size: .88rem; letter-spacing: 0; font-weight: 650; text-transform: none }
+.date-block strong { font-weight: 750; font-size: var(--size-section); letter-spacing: -.035em }
+.date-block span { font-size: var(--size-meta); text-transform: uppercase; letter-spacing: .05em; font-weight: 700 }
+.date-block.long strong, .date-block.long span { font-size: var(--size-meta); letter-spacing: 0; font-weight: 600; text-transform: none }
 .event-copy { display: flex; flex-direction: column; align-items: flex-start; flex: 1; gap: 13px; min-width: 0 }
 .event-copy h3 { margin-bottom: auto }
-.event-copy .inline { padding-right: 36px; font-size: .97rem; line-height: 1.3; color: var(--body) }
+.event-copy .inline { padding-right: 36px; font-size: var(--size-body); line-height: 1.5; color: var(--body) }
 .event-copy .inline:first-of-type { margin-top: 8px }
 .event-card:not(.condensed) .pill { position: absolute; top: clamp(21px,2.5vw,36px); right: clamp(19px,2.1vw,30px); max-width: 46%; text-align: center }
-.round-arrow { display: grid; place-items: center; background: var(--accent); color: white; border-radius: 50%; width: 36px; height: 36px; flex: none }
+.round-arrow { display: grid; place-items: center; background: var(--action); color: white; border-radius: 50%; width: 36px; height: 36px; flex: none }
 .event-card:not(.condensed) .round-arrow { position: absolute; bottom: 20px; right: 20px }
-.condensed { flex-direction: row; align-items: center; gap: clamp(12px,1.45vw,22px); padding: 9px clamp(13px,1.42vw,22px); border-radius: 10px }
+.condensed { flex-direction: row; align-items: center; gap: 16px; padding: 12px 16px }
 .condensed .date-block { width: clamp(80px,8.2vw,110px); padding-right: clamp(8px,1.1vw,16px); border-right: 1px solid var(--line); align-self: stretch; justify-content: start; padding-top: 2px }
-.condensed .date-block strong { font-size: clamp(1.39rem,2.06vw,1.86rem) }
-.condensed .date-block span { font-size: clamp(.8rem,1.13vw,1rem); letter-spacing: .028em; font-weight: 620 }
-.condensed .date-block.long strong,.condensed .date-block.long span { font-size: clamp(.7rem,1vw,.88rem); letter-spacing: -.035em }
-.condensed .event-copy { gap: 3px }
-.condensed .event-copy h3 { font-size: clamp(.895rem,1.33vw,1.14rem); line-height: 1.125; font-weight: 735; text-wrap: balance }
-.condensed .event-copy .inline { font-size: .87rem; padding: 0; margin-top: 1px; gap: 6px }
-.condensed .pill { padding-block: .22em; font-size: .68rem }
+.condensed .date-block strong { font-size: var(--size-subhead) }
+.condensed .date-block span { font-size: var(--size-label); letter-spacing: .025em; font-weight: 600 }
+.condensed .date-block.long strong,.condensed .date-block.long span { font-size: var(--size-label); white-space: normal }
+.condensed .event-copy { gap: 4px }
+.condensed .event-copy .inline { font-size: var(--size-meta); padding: 0; margin-top: 0; gap: 6px }
 .condensed .round-arrow { color: var(--action); background: none; width: 22px }
-@media (min-width: 901px) {
-  .home-news .news-card { border-radius: 9px; --radius: 9px }
-}
 @media (max-width: 1000px) {
   .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
 }
-@media (min-width: 901px) and (max-width: 1040px) {
+@media (min-width: 1001px) and (max-width: 1100px) {
   .condensed { padding-inline: 12px; gap: 11px }
   .condensed .round-arrow { width: 16px }
   .condensed .date-block { width: 75px }
@@ -68,20 +64,17 @@
 @media (max-width: 630px) {
   .grid { grid-template-columns: minmax(0,1fr) }
   .condensed { padding: 14px; gap: 13px }
-  .condensed .event-copy h3 { font-size: .98rem; line-height: 1.2 }
-  .home-news .news-card p { font-size: 1rem; line-height: 1.37 }
+  .condensed .event-copy h3 { font-size: var(--size-body) }
+  .home-news .news-card p { font-size: var(--size-body) }
   .condensed .date-block { width: 77px }
-  .condensed .date-block strong { font-size: 1.36rem }
-  .condensed .event-copy .inline { font-size: .85rem }
   .condensed .round-arrow { width: 17px }
-  .home-news .news-copy { padding: 17px }
-  .news-copy { padding: 18px }
+  .news-copy { padding: 16px }
   .news-card .card-photo { aspect-ratio: 2.25 }
 }
 @media (max-width: 390px) {
   .condensed .round-arrow { display: none }
   .condensed .date-block { width: 68px }
-  .condensed .date-block span { font-size: .75rem; letter-spacing: 0 }
+  .condensed .date-block span { letter-spacing: 0 }
   .condensed .date-block.long strong, .condensed .date-block.long span { white-space: normal }
   .condensed { padding-inline: 11px; gap: 11px }
 }

@@ -15,10 +15,10 @@ const latest = allNews.slice(0,2);
 ---
 <Layout title="ELEVATE-DM" section="Home" description={home.intro} editFile="content/pages/home.yaml">
   <section class="home-hero">
-    <div class="wrap">
+    <div class="wrap layout-grid">
       <div class="intro">
         <p class="eyebrow">{home.label}</p>
-        <h1>{home.title}</h1>
+        <h1 class="type-display">{home.title}</h1>
         <p class="lead">{home.intro}</p>
         <a class="button" href={url('about/')}>Explore the project <ArrowRight size={21}/></a>
         <div class="hero-facts">
