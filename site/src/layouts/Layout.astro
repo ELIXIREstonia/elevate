@@ -1,0 +1,125 @@
+---
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/inter/wght-italic.css';
+import '../styles/global.css';
+import '../styles/navigation.css';
+import '../styles/cards.css';
+import '../styles/details.css';
+import { ArrowRight, Mail, Menu, Pencil, X } from '@lucide/astro';
+import Brand from '../components/Brand.astro';
+import Search from '../components/Search.astro';
+import Logos from '../components/Logos.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { setting } from '../lib/content';
+import { url, navigation, release } from '../lib/site';
+interface Props {
+  title: string;
+  section?: typeof navigation[number]['label'];
+  description?: string;
+  editFile?: string;
+}
+const {title,section,description,editFile} = Astro.props;
+const repo = 'https://github.com/ELIXIREstonia/elevate';
+const editPath = editFile?.split('/').map(encodeURIComponent).join('/');
+const site = await setting();
+const showContact = section !== 'Home' && section !== 'About';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="theme-color" content="#ffffff" />
+    {!release && <meta name="robots" content="noindex,nofollow,noarchive"/>}
+    <meta name="description" content={description ?? site.description}/>
+    <title>{section === 'Home' ? 'ELEVATE-DM · '+site.tagline : title+' · ELEVATE-DM'}</title>
+    <link rel="icon" type="image/svg+xml" href={url('identity/symbol.svg')}/>
+    {release && Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/>}
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {!release && <aside aria-label="Preview notice" class="preview-strip">
+      <strong>Work in progress</strong>
+      <span>Profiles, events and results include examples</span>
+      {editPath && <a href={`${repo}/edit/preview/site/${editPath}`}><Pencil size={12}/>Edit page</a>}
+      <a href={`${repo}/blob/preview/site/content/README.md`}>Editing guide</a>
+    </aside>}
+    <header class:list={['site-header', 'wrap', { 'with-contact': showContact }]}>
+      <Brand tagline={site.tagline}/>
+      <nav class="site-nav" aria-label="Main" id="navigation">
+        {navigation.map(({path,label}) => (
+          <a href={url(path)} aria-current={section === label ? 'page' : undefined}>{label}</a>
+        ))}
+        <a class="mobile-contact" href="#contact">Get in touch</a>
+      </nav>
+      <div class="header-actions">
+        <Search/>
+        {showContact && <a class="button compact contact-button" href="#contact">Get in touch <ArrowRight size={17}/></a>}
+        <button type="button" class="icon-button menu-button js-only" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation">
+          <Menu/><X/>
+        </button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot/></main>
+    <footer class:list={['footer',{compact:showContact}]}>
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-about">
+            <Brand tagline={site.tagline}/>
+            <p>{site.description}</p>
+          </div>
+          <div id="contact" tabindex="-1">
+            <h2>Get in touch{!release && site.status!=='approved' && <small>Draft</small>}</h2>
+            {site.email && (release || site.status==='approved'
+              ? <a class="mail" href={'mailto:'+site.email}><Mail size={21}/>{site.email}</a>
+              : <span class="mail" title="Proposed address for review"><Mail size={21}/>{site.email}</span>)}
+            <SocialLinks links={site} sample={site.status!=='approved'}/>
+          </div>
+          <div class="footer-partners">
+            <h2>Our partners</h2>
+            <Logos reversed/>
+          </div>
+        </div>
+        <div class="footer-base">
+          <div class="funded">
+            <img src={url('identity/funded-by-eu-white.png')} alt="Funded by the European Union" width="227" height="51" loading="lazy"/>
+          </div>
+          <p class="funding-copy">ELEVATE-DM is funded through the European Union’s Horizon Europe programme. {site.grant ? 'Grant agreement No. '+site.grant : 'Grant agreement number pending confirmation.'}</p>
+          <nav aria-label="Information">
+            <a href={url('privacy/')}>Privacy</a>
+            <a href={url('accessibility/')}>Accessibility</a>
+            <a href={url('credits/')}>Credits</a>
+          </nav>
+          <p class="disclaimer">Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Executive Agency (REA). Neither the European Union nor the granting authority can be held responsible for them.</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>('.menu-button')!;
+      const nav = document.getElementById('navigation')!;
+      const toggle = (open:boolean) => {
+        menu.setAttribute('aria-expanded',String(open));
+        menu.setAttribute('aria-label',open ? 'Close navigation' : 'Open navigation');
+        nav.classList.toggle('open',open);
+      };
+      menu.addEventListener('click', () => {
+        const opening = !nav.classList.contains('open');
+        toggle(opening);
+        if (opening) nav.querySelector('a')?.focus();
+      });
+      document.addEventListener('click',e=>{
+        if (!menu.contains(e.target as Node)) toggle(false);
+      });
+      document.addEventListener('keydown', e => {
+        if(e.key==='Escape' && nav.classList.contains('open')){
+          toggle(false); menu.focus();
+        }
+      });
+      document.addEventListener('focusin', e => {
+        if (!nav.contains(e.target as Node) && !menu.contains(e.target as Node)) toggle(false);
+      });
+    </script>
+  </body>
+</html>

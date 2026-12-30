@@ -1,0 +1,76 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { BookOpen, CalendarDays, CheckCheck, Clock, Database, FileText, Hourglass, Languages, Laptop, ListChecks, MapPin, Settings, UsersRound } from '@lucide/astro';
+import Layout from '../../layouts/Layout.astro';
+import DetailHero from '../../components/DetailHero.astro';
+import Links from '../../components/Links.astro';
+import Profile from '../../components/Profile.astro';
+import Registration from '../../components/Registration.astro';
+import { profiles, viewable } from '../../lib/content';
+import { dateRange } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const courses = await getCollection('training',viewable);
+  return courses.map(entry=>({params:{slug:entry.id},props:{entry}}));
+}
+interface Props {entry: CollectionEntry<'training'>}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const people = await profiles();
+const trainers = d.trainers.map(ref => {
+  const person = people.find(p=>p.id === ref.id);
+  if (!person) throw new Error('Review trainer '+ref.id+' in '+entry.id);
+  return person;
+});
+const info = [
+  { icon:CalendarDays, label:'Date', value:dateRange(d.date,d.end).long },
+  { icon:Clock, label:'Time', value:d.time },
+  { icon:Hourglass, label:'Duration', value:d.duration },
+  { icon:MapPin, label:'Location', value:d.location },
+  { icon:Laptop, label:'Format', value:d.format },
+  { icon:UsersRound, label:'Audience', value:d.audience },
+  { icon:Languages, label:'Language', value:d.language },
+  { icon:FileText, label:'Type', value:d.style },
+];
+const icons = [Database, UsersRound, ListChecks, Settings, FileText, BookOpen];
+---
+<Layout title={d.title} section="News & Events" description={d.summary} editFile={entry.filePath}>
+  <article class="wrap">
+    <DetailHero entry={entry}>
+      <Registration entry={entry}/>
+    </DetailHero>
+    <div class="course section">
+      <div class="course-main">
+        <section class="detail-section">
+          <h2 class="rule">About this training</h2>
+          <div class="prose"><Content/></div>
+        </section>
+        <section class="detail-section section">
+          <h2 class="rule">Learning outcomes</h2>
+          <p class="lead">By the end of this training, you’ll be able to</p>
+          <ul class="outcomes">
+            {d.outcomes.map((item,i)=>{
+              const Icon = icons[i] || CheckCheck;
+              return <li><span class="icon-disc small"><Icon size={22}/></span>{item}</li>;
+            })}
+          </ul>
+        </section>
+        {trainers.length>0 && <section class="detail-section section">
+          <h2 class="rule">Trainers</h2>
+          <div class="trainers">{trainers.map(person=><Profile person={person} variant="trainer"/>)}</div>
+        </section>}
+        <Links title="Course materials" links={d.links}/>
+      </div>
+      <aside class="band" id="course-details" tabindex="-1">
+        <h2 class="rule">Course details</h2>
+        <dl>
+          {info.map(({icon:Icon,label,value})=><div>
+            <dt><span class="icon-disc small"><Icon size={21}/></span>{label}</dt>
+            <dd>{value}</dd>
+          </div>)}
+        </dl>
+      </aside>
+    </div>
+  </article>
+</Layout>

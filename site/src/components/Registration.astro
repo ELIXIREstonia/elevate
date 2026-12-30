@@ -1,0 +1,22 @@
+---
+import { ArrowRight, CalendarDays } from '@lucide/astro';
+import { isPast, type Activity } from '../lib/content';
+import { today, prettyDate } from '../lib/site';
+
+interface Props {entry: Activity}
+const { entry } = Astro.props;
+const sampleCourse = entry.collection==='training' && entry.data.status==='example';
+const {deadline,registration,status} = entry.data;
+const ended = isPast(entry);
+const closed = ended || (deadline && deadline<today);
+const available = registration && !closed && status !== 'example';
+---
+{(sampleCourse || ended || deadline || registration) && <div class="registration">
+  {sampleCourse && <a class="button" href="#course-details">Course details <ArrowRight size={19}/></a>}
+  {available && <a class="button" href={registration}>Register now <ArrowRight size={19}/></a>}
+  {ended ? <p>This event has ended.</p> : closed ? <p>Registration has closed.</p> :
+    deadline && <p class="inline"><CalendarDays size={22}/>
+      <span>{status==='example' ? 'Example deadline' : 'Registration deadline'}<br/><strong>{prettyDate(deadline)}</strong></span>
+    </p>}
+  {status==='example' && deadline && !closed && <span class="sr-only">Sample listing. Registration is unavailable.</span>}
+</div>}

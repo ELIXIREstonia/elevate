@@ -1,0 +1,9 @@
+status: example
+name: Aino Salmi
+role: Training coordinator
+partner: FI
+group: team
+order: 3
+photo: ../images/sample-03.webp
+focus: I build practical exercises around the decisions researchers face every day.
+packages: [wp2, wp3]

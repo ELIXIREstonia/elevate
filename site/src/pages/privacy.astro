@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { release } from '../lib/site';
+---
+<Layout title="Privacy">
+  <article class="article-simple">
+    <h1 class="rule">Privacy</h1>
+    <div class="prose">
+      {!release && <p>This public preview is a work in progress. Some names, photographs, events and results are examples. The project team is still reviewing the contact details.</p>}
+      <p>The website serves static pages and images. It does not set tracking cookies, load advertising or use an analytics service. The fonts and partner map are served from this site.</p>
+      <h2>Search</h2>
+      <p>Search downloads a list of pages from this site and runs in your browser. The search terms you type stay on your device.</p>
+      <h2>External services</h2>
+      <p>Links to partners, repositories and event registration pages open other websites. Each organisation manages the information you choose to provide there.</p>
+      <p>An email link opens your email app. It sends nothing until you send the message yourself.</p>
+      <h2>Questions</h2>
+      <p>For questions about the website or a correction to a profile, <a href="#contact">contact the project team</a>.</p>
+    </div>
+  </article>
+</Layout>

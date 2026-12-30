@@ -1,0 +1,86 @@
+---
+import { Search, X, ArrowRight } from '@lucide/astro';
+import { url } from '../lib/site';
+---
+<button type="button" class="icon-button search-trigger js-only" aria-label="Search the site"
+  aria-haspopup="dialog" aria-controls="site-search"><Search size={25}/></button>
+<dialog id="site-search" aria-labelledby="search-title" data-index={url('search-index.json')}>
+  <div class="search-panel">
+    <header class="row-between">
+      <h2 id="search-title">Search ELEVATE-DM</h2>
+      <button class="icon-button search-close" type="button" aria-label="Close search"><X/></button>
+    </header>
+    <label class="search-line">
+      <Search size={22} />
+      <input type="search" aria-label="Search pages, people and resources" placeholder="Search pages, people and resources" autocomplete="off" autofocus />
+    </label>
+    <p class="search-info" role="status">Search by name, topic or place.</p>
+    <ul class="search-results"></ul>
+    <template><li><a><span><small></small><strong></strong></span><ArrowRight size={19}/></a></li></template>
+  </div>
+</dialog>
+<script>
+  import type { SearchItem } from '../lib/search';
+  const trigger = document.querySelector<HTMLButtonElement>('.search-trigger')!;
+  const modal = document.querySelector<HTMLDialogElement>('#site-search')!;
+  const input = modal.querySelector('input')!;
+  const info = modal.querySelector<HTMLElement>('.search-info')!;
+  const list = modal.querySelector('ul')!;
+  const row = modal.querySelector('template')!;
+  let items: SearchItem[] | undefined;
+  const normalise = (s: string) => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[-–—]/g,' ');
+  function show() {
+    if (!items) return;
+    const terms = normalise(input.value.trim()).split(/\s+/).filter(Boolean);
+    const matches = items.filter(item => {
+      if (!terms.length) return item.kind === 'Page';
+      const text = normalise([item.title, item.kind, item.text].join(' '));
+      return terms.every(t => text.includes(t));
+    }).sort((a,b) => {
+      const score = (i: SearchItem) => terms.filter(q => normalise(i.title).includes(q)).length;
+      return score(b) - score(a);
+    });
+    list.replaceChildren();
+    info.textContent = !terms.length ? 'Browse the main pages' : matches.length ?
+      matches.length + (matches.length === 1 ? ' result' : ' results') : 'No matches. Try a topic such as training or a country name.';
+    for (const match of matches) {
+      const entry = row.content.cloneNode(true) as DocumentFragment;
+      entry.querySelector('strong')!.textContent = match.title;
+      entry.querySelector('small')!.textContent = match.kind;
+      entry.querySelector('a')!.href = match.href;
+      list.append(entry);
+    }
+    list.scrollTop = 0;
+  }
+  async function openSearch() {
+    if (modal.open) return;
+    modal.showModal();
+    input.focus();
+    input.select();
+    if (!items) {
+      info.textContent = 'Loading pages…';
+      try {
+        const response = await fetch(modal.dataset.index!);
+        if (!response.ok) throw Error();
+        items = await response.json();
+      } catch {
+        info.textContent = 'Search is unavailable. Close this window and use the main navigation.';
+        return;
+      }
+    }
+    show();
+  }
+  trigger.addEventListener('click', openSearch);
+  input.addEventListener('input', show);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) list.querySelector('a')?.click(); });
+  modal.querySelector('.search-close')!.addEventListener('click', () => modal.close());
+  modal.addEventListener('click', e => {
+    if (e.target === modal || (e.target as Element).closest('a')) modal.close();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+</script>

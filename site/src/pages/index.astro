@@ -1,0 +1,88 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Map from '../components/Map.astro';
+import EventCard from '../components/EventCard.astro';
+import NewsCard from '../components/NewsCard.astro';
+import { ArrowRight, CalendarDays, FileText, MapPin } from '@lucide/astro';
+import { activities, isPast, page, stories, setting } from '../lib/content';
+import { url } from '../lib/site';
+import '@fontsource-variable/montserrat';
+import '../styles/home.css';
+
+const [home, allNews, calendar, project] = await Promise.all([page('home'),stories(),activities(),setting()]);
+const upcoming = calendar.filter(item => !isPast(item)).slice(0,3);
+const latest = allNews.slice(0,2);
+---
+<Layout title="ELEVATE-DM" section="Home" description={home.intro} editFile="content/pages/home.yaml">
+  <section class="home-hero">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow">{home.label}</p>
+        <h1>{home.title}</h1>
+        <p class="lead">{home.intro}</p>
+        <a class="button" href={url('about/')}>Explore the project <ArrowRight size={21}/></a>
+        <div class="hero-facts">
+          <span class="inline"><CalendarDays size={23}/>{project.period.replace('–',' – ')}</span>
+          <span class="inline"><MapPin size={23}/>Estonia · Finland · Netherlands</span>
+        </div>
+      </div>
+      <Map/>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="whats-on" aria-labelledby="whats-title">
+      <h2 class="rule" id="whats-title">What’s happening in ELEVATE-DM</h2>
+      <div class="home-feeds">
+        <section>
+          <div class="row-between">
+            <h3 class="rule">Latest news</h3>
+            <a class="more" href={url('news/')}>See all news <ArrowRight size={20}/></a>
+          </div>
+          <div class="home-news">
+            {latest.map(article => <NewsCard entry={article}/>)}
+            {!latest.length && <p class="empty">The first project updates will appear here.</p>}
+          </div>
+        </section>
+        <section>
+          <div class="row-between">
+            <h3 class="rule">Upcoming events</h3>
+            <a class="more" href={url('events/')}>See all events <ArrowRight size={20}/></a>
+          </div>
+          <div class="home-calendar">
+            {upcoming.map(event => <EventCard entry={event} condensed/>)}
+            {!upcoming.length && <p class="empty">No events are scheduled. Check back for new dates.</p>}
+          </div>
+        </section>
+      </div>
+    </section>
+    {home.callout && <aside class="outputs-band band">
+      <FileText size={59} stroke-width={1.6}/>
+      <div>
+        <h2>{home.callout.title}</h2>
+        <p>{home.callout.description}</p>
+      </div>
+      <svg class="document" viewBox="0 0 253 150" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="cover" x2=".6" y2="1">
+            <stop stop-color="#c5ddf0"/><stop offset="1" stop-color="#e1edf6"/>
+          </linearGradient>
+          <linearGradient id="paper" x2="1" y2=".6">
+            <stop stop-color="white"/><stop offset=".53" stop-color="#f8fbff"/><stop offset="1" stop-color="white"/>
+          </linearGradient>
+          <linearGradient id="graph" x1="0" x2="1">
+            <stop stop-color="#ff8200"/><stop offset=".55" stop-color="#ffc27f"/><stop offset="1" stop-color="#ff9e43"/>
+          </linearGradient>
+        </defs>
+        <g transform="matrix(.96 -.276 .34 .95 20 43)">
+          <rect x="-7" y="9" width="184" height="149" rx="8" fill="#a2bdd4"/>
+          <path d="M0 10Q0 0 10 0H110Q119 0 120 11L121 15H174Q185 15 185 26V154H0Z" fill="url(#cover)"/>
+          <rect x="17" y="21" width="154" height="135" rx="6" fill="#81a4c4" opacity=".77"/>
+          <rect x="23" y="12" width="153" height="138" rx="6" fill="url(#paper)"/>
+          <path d="M45 32h110M45 49h45M45 66h45M45 83h45M45 101h110M45 120h110" stroke="#c9dff0" stroke-width="3.5"/>
+          <path d="M106 67h11v18h-11zm17-11h11v29h-11zm17-12h11v41h-11z" fill="url(#graph)"/>
+        </g>
+      </svg>
+      <a class="button" href={url('outputs/')}>Explore outputs <ArrowRight size={20}/></a>
+    </aside>}
+  </div>
+</Layout>

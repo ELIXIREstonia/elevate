@@ -1,0 +1,20 @@
+---
+import { ArrowRight, CalendarDays, ExternalLink, FileText, Mail, UsersRound } from '@lucide/astro';
+interface Props { links: {label:string;url:string}[]; title: string }
+const {links,title} = Astro.props;
+---
+{links.length > 0 && <section class="section link-group">
+  <h2 class="rule">{title}</h2>
+  <div class="chips">
+    {links.map(link=>{
+      const Icon = link.url==='#contact' ? Mail : link.url.endsWith('/people/') ? UsersRound :
+        link.url.endsWith('/events/') ? CalendarDays : /\.pdf($|[?#])/i.test(link.url) ? FileText : ExternalLink;
+      return <a class="button outline" href={link.url}><Icon size={20}/>{link.label}<ArrowRight size={20}/></a>;
+    })}
+  </div>
+</section>}
+<style>
+  .link-group { margin-top: 26px }
+  .link-group .chips { gap: 15px 26px; margin-top: 16px }
+  .link-group .button { min-width: 220px; gap: 18px; font-size: 1rem }
+</style>

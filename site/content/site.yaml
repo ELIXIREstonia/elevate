@@ -1,0 +1,13 @@
+project:
+  status: draft
+  tagline: Better data. Brighter research.
+  description: A European collaboration strengthening research data management through research, skills and institutional change.
+  period: 2027–2029
+  # The proposed mailbox is unconfirmed. Verify it before release.
+  email: elevate-dm@ut.ee
+  # Add the signed grant number as a quoted string. Add https links only when verified.
+  # grant:
+  # zenodo:
+  # github:
+  # linkedin:
+  # youtube:

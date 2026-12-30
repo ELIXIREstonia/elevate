@@ -1,0 +1,40 @@
+---
+import { ArrowRight, CalendarDays, Newspaper } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import NewsCard from '../components/NewsCard.astro';
+import EventCard from '../components/EventCard.astro';
+import { page, activities, stories, isPast } from '../lib/content';
+import { url } from '../lib/site';
+
+const [content,calendar,news] = await Promise.all([page('news-events'), activities(), stories()]);
+const upcoming = calendar.filter(item=>!isPast(item)).slice(0,3);
+---
+<Layout title="News & Events" section="News & Events" description={content.intro} editFile="content/pages/news-events.yaml">
+  <div class="wrap">
+    <PageHero scene="news" data={content}/>
+    <section class="section listing">
+      <div class="row-between">
+        <h2 class="section-label"><span class="icon-disc"><CalendarDays size={32}/></span>Upcoming events</h2>
+        <a class="more" href={url('events/')}>See all events <ArrowRight size={20}/></a>
+      </div>
+      {upcoming.length ? <div class="grid">{upcoming.map(event=><EventCard entry={event}/>)}</div> :
+        <p class="empty">There are no upcoming events at the moment.</p>}
+    </section>
+    <section class="section listing">
+      <div class="row-between">
+        <h2 class="section-label"><span class="icon-disc"><Newspaper size={32}/></span>Latest news</h2>
+        <a class="more" href={url('news/')}>See all news <ArrowRight size={20}/></a>
+      </div>
+      {news.length ? <div class="grid">{news.slice(0,3).map(article=><NewsCard entry={article}/>)}</div> :
+        <p class="empty">The first project updates will appear here.</p>}
+    </section>
+  </div>
+</Layout>
+<style>
+  .listing .row-between { margin-bottom: 25px; flex-wrap: wrap }
+  @media(max-width: 610px) {
+    .listing .row-between { margin-bottom: 14px; align-items: flex-start; flex-direction: column; gap: 5px }
+    .listing .row-between a { margin-left: 52px }
+  }
+</style>

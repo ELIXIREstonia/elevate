@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import Crumbs from './Crumbs.astro';
+import Architecture from './Architecture.astro';
+import type { Activity, Article } from '../lib/content';
+interface Props { entry: Activity | Article }
+const {entry} = Astro.props;
+const d = entry.data;
+const visual = entry.collection==='news' ? entry.data.hero ?? entry.data.image : entry.data.image;
+const shapes = {
+  events: 'M.57 0C.79 0 1 .04 1 .28C1 .59 .82 1 .48 1C.2 1 0 .76 0 .49C0 .21 .3 0 .57 0Z',
+  training: 'M.62 0C.88 0 1 .07 1 .34C1 .75 .83 1 .55 1C.3 1 0 .83 0 .52C0 .26 .21 0 .62 0Z',
+  news: 'M.64 0C.92 0 1 0 1 .22C1 .62 .82 1 .55 1C.26 1 0 .91 0 .61C0 .28 .21 0 .64 0Z',
+};
+const category = entry.collection==='news' ? entry.data.category : entry.data.type;
+---
+<Crumbs title={d.title}/>
+<div class:list={['detail-hero',entry.collection]}>
+  <header>
+    <div class="detail-label">
+      <p class="eyebrow">{category}</p>
+      {d.status==='example' && <span class="pill" data-tone="orange">Example</span>}
+    </div>
+    <h1>{d.title.replace(/ ([–—]) /g, '\u00a0$1 ')}</h1>
+    <p class="lead">{d.summary}</p>
+    <slot/>
+  </header>
+  {visual ? <div class="detail-visual">
+    <svg aria-hidden="true" width="0" height="0" class="cutout"><defs>
+      <clipPath id="hero-crop" clipPathUnits="objectBoundingBox"><path d={shapes[entry.collection]}/></clipPath>
+    </defs></svg>
+    <Image src={visual} alt={d.alt ?? ''} width={Math.min(1260,visual.width)} format="webp" quality={85} loading="eager" fetchpriority="high"/>
+  </div> : <div class="detail-fallback"><Architecture/></div>}
+</div>

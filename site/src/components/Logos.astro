@@ -1,0 +1,16 @@
+---
+import { partnerCodes, partners, url } from '../lib/site';
+
+interface Props { reversed?: boolean }
+const { reversed = false } = Astro.props;
+const sizes = { EE: [1920,498], FI:[234,150], NL:[707,141] } as const;
+---
+<div class="logos">
+  {partnerCodes.map(code => {
+    const partner = partners[code];
+    return <a class:list={['partner',code]} href={partner.website}>
+      <img width={sizes[code][0]} height={sizes[code][1]} loading="lazy"
+        src={url('identity/'+(reversed ? partner.reversed : partner.image))} alt={partner.name} />
+    </a>;
+  })}
+</div>

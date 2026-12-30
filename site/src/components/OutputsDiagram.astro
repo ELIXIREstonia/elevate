@@ -1,0 +1,113 @@
+---
+import { GraduationCap, Layers } from '@lucide/astro';
+
+interface Props { diagram: { title: string; description: string } }
+const { diagram } = Astro.props;
+const nodes = [
+  { key: 'research', title: 'Research & evidence', text: 'Costs, value and impact to inform decisions' },
+  { key: 'training', title: 'Training & skills', text: 'Learning resources, workshops and practical courses' },
+  { key: 'communities', title: 'Communities', text: 'Exchange, co‑creation and good practice' },
+  { key: 'people', title: 'People', text: 'Researchers, data stewards and support staff' },
+  { key: 'institutions', title: 'Institutions', text: 'Processes, services and capacity' },
+  { key: 'support', title: 'Institutional support (policy)', text: 'Guidance, workflows and policy alignment' },
+  { key: 'government', title: 'Government', text: 'National policy, incentives and long-term sustainability' },
+];
+---
+<section class="band diagram section" aria-labelledby="diagram-title">
+  <div class="explanation">
+    <p class="eyebrow rule">How our outputs connect</p>
+    <h2 id="diagram-title">{diagram.title}</h2>
+    <p>{diagram.description}</p>
+  </div>
+  <div class="network">
+    <svg viewBox="0 0 765 513" fill="none" stroke="#ff7600" stroke-width="2.85" aria-hidden="true">
+      <defs>
+        <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse" markerUnits="strokeWidth">
+          <path d="M1.8 .7 5 3 1.8 5.3" fill="none" stroke="#ff7600" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <g marker-end="url(#arrow)">
+        <path d="M342 58H446" marker-start="url(#arrow)"/>
+        <path d="M151 113Q111 154 116 203"/>
+        <path d="M522 115Q507 143 482 154"/>
+        <path d="M207 208Q232 178 269 182"/>
+        <path d="M134 296Q145 344 206 346"/>
+        <path d="M374 241V291" marker-start="url(#arrow)"/>
+        <path d="M464 336H489" marker-start="url(#arrow)"/>
+        <path d="M363 386V416" marker-start="url(#arrow)"/>
+        <path d="M619 369C619 407 579 459 535 459"/>
+      </g>
+    </svg>
+    <ul>
+      {nodes.map(({ title, text, key }) => <li class={key}>
+        {key === 'training' ? <GraduationCap stroke-width={1.6}/> :
+         key === 'support' ? <Layers stroke-width={1.6}/> :
+         <svg viewBox={key === 'communities' || key === 'people' ? '0 0 54 41' : '0 0 48 48'} stroke="currentColor"
+              stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+           {key === 'research' && <path d="M2 42h44M6 42V30h7v12m6 0V18h8v24m6 0V7h8v35"/>}
+           {key === 'institutions' && <path d="M3 15 24 3l21 12H3Zm3 0v26m6-22v18m6-18v18m6-18v18m6-18v18m6-18v18m6-22v26M4 45v-4h40v4M2 45h44"/>}
+           {key === 'government' && <path d="M24 7V2m-2 2h4M10 22a14 14 0 0 1 28 0M5 22q19-3 38 0v3H5zM8 25v15m6-15v15m7-15v15m6-15v15m7-15v15m6-15v15M5 44v-4h38v4M2 44h44"/>}
+           {(key === 'communities' || key === 'people') && <>
+             <circle cx="27" cy="10" r="7"/><circle cx="11" cy="15" r="4.6"/><circle cx="43" cy="15" r="4.6"/>
+             <path d="M13 38v-4a14 14 0 0 1 28 0v4zM13 34H2v-2a10 10 0 0 1 15-8m24 10h11v-2a10 10 0 0 0-15-8"/>
+           </>}
+         </svg>}
+        <div><h3>{title}</h3><p>{text}</p></div>
+      </li>)}
+    </ul>
+  </div>
+</section>
+<style>
+  .diagram { display: grid; grid-template-columns: 23.8% 1fr; gap: 11px; align-items: start; margin-top: 16px; background: radial-gradient(ellipse at 63% 41%,white,#f0f7fe 74%); padding: 1.35% 1.1% .85% 2.2% }
+  .eyebrow { font-size: clamp(.76rem,1.22vw,1.03rem); letter-spacing: .075em; margin: .85vw 0 24px }
+  .eyebrow::after { margin-top: 14px }
+  .explanation h2 { font-size: clamp(1.67rem,2.95vw,2.5rem); line-height: 1.11; text-wrap: pretty }
+  .explanation p:last-child { margin-top: 20px; font-size: clamp(1rem,1.54vw,1.25rem); line-height: 1.27; max-width: 24ch }
+  .network { width: 100%; aspect-ratio: 765/513; position: relative; container-type: inline-size; max-width: 940px; margin-inline: auto }
+  .network > svg { position: absolute; inset: 0; width: 100%; height: 100% }
+  ul { list-style: none; padding: 0 }
+  /* Percentages align live text boxes to the arrows in the 765 × 513 artwork. */
+  li { display: flex; align-items: center; gap: 2.25cqw; position: absolute; padding: 0 2.5cqw; border-radius: 100px; background: white; color: var(--ink) }
+  li :global(svg) { width: 6.4cqw; height: auto }
+  li h3 { font-family: inherit; font-size: 2.39cqw; font-weight: 795; line-height: 1.13; letter-spacing: -.037em }
+  li p { margin-top: .57cqw; font-size: 1.93cqw; font-weight: 475; line-height: 1.17; letter-spacing: -.022em }
+  .research { background: linear-gradient(138deg,#e4f0ff,#dcecff); left: 4.84%; top: 3.12%; width: 39.1%; height: 18.91%; padding-left: 4.2cqw }
+  .research :global(svg),.institutions :global(svg) { color: #006fbb }
+  .training { background: linear-gradient(134deg,#ebfbf0,#def6ec); left: 58.95%; top: 3.12%; width: 38.43%; height: 19.49%; padding-left: 4.6cqw }
+  .training :global(svg) { color: #05634b }
+  .communities { background: linear-gradient(130deg,#f3eefe,#ebe6fb); left: 1.18%; top: 40.55%; width: 33.33%; height: 16.9%; gap: 1.76cqw; padding-inline: 2.85cqw 1.5cqw }
+  .communities :global(svg) { color: #171f60; width: 6.87cqw }
+  .people, .government { filter: drop-shadow(0 .72cqw 1.14cqw #28638a24) }
+  .people { top: 26.9%; left: 35.82%; width: 27.97%; height: 19.49%; text-align: center; flex-direction: column; justify-content: center; gap: .58cqw; padding: 0 1.7cqw 3.8cqw }
+  .people :global(svg) { width: 6.85cqw }
+  .people p { font-size: 1.81cqw; text-wrap: pretty }
+  .institutions { background: linear-gradient(133deg,#e9f4ff,#dceffe); top: 57.51%; left: 27.71%; width: 32.55%; height: 17.35%; padding-inline: 5.1cqw 1.05cqw; gap: 1.93cqw }
+  .institutions p, .government p, .communities p { font-size: 1.88cqw; letter-spacing: -.031em }
+  .support { background: linear-gradient(135deg,#fff3e7,#ffeedc); top: 49.32%; left: 64.18%; width: 35.03%; height: 22.61%; border-radius: 6.1cqw; padding: 0 1.65cqw 0 2.2cqw; gap: 1.9cqw }
+  .support :global(svg) { color: #ab5106; width: 6.75cqw }
+  .government { top: 81.48%; left: 27.97%; width: 41.05%; height: 16.37%; padding-inline: 5cqw 1.6cqw }
+  .government :global(svg) { width: 7.3cqw }
+  @media(min-width: 751px) {
+    .people::before { content: ''; position: absolute; z-index: -1; top: -29%; left: 24%; width: 52%; height: 76%; background: white; border-radius: 50% }
+  }
+  @media(min-width: 976px) {
+    .diagram { margin-inline: -2.35% }
+    .network { align-self: center }
+    .eyebrow { width: 117% }
+  }
+  @media(max-width: 975px) {
+    .diagram { grid-template-columns: 1fr; gap: 22px; padding: 22px; margin-top: 29px }
+    .eyebrow { margin: 0 0 16px }
+    .explanation p:last-child { max-width: 70ch; margin-top: 12px }
+  }
+  @media(max-width: 750px) {
+    .network { aspect-ratio: auto }
+    .network > svg { display: none }
+    ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 10px }
+    .network li { position: static; width: auto; height: auto; flex-direction: row; align-items: center; justify-content: flex-start; text-align: left; gap: 14px; padding: 14px; border-radius: 14px }
+    .network li :global(svg) { width: 32px }
+    .network h3 { font-size: 1.07rem }
+    .network li p { font-size: .96rem; letter-spacing: -.01em; margin-top: 4px; line-height: 1.25; text-wrap: pretty }
+    .explanation p:last-child { font-size: 1rem }
+  }
+</style>

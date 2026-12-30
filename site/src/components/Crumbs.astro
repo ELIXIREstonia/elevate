@@ -1,0 +1,22 @@
+---
+import { ChevronRight } from '@lucide/astro';
+import { url } from '../lib/site';
+
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href={url()}>Home</a><ChevronRight size={15}/>
+  <a href={url('news-events/')}>News & Events</a><ChevronRight size={15}/>
+  <span aria-current="page">{title}</span>
+</nav>
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; font-size: .9rem; line-height: 1.4; font-weight: 580; color: var(--muted); margin-block: 9px 10px }
+  .crumbs a { color: var(--ink); text-decoration: none }
+  .crumbs a:hover { text-decoration: underline }
+  .crumbs span { overflow-wrap: anywhere }
+  @media(max-width: 660px) {
+    .crumbs { margin-block: 12px 20px; font-size: .85rem }
+    .crumbs span, .crumbs :global(svg:last-of-type) { display: none }
+  }
+</style>

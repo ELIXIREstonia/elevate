@@ -1,0 +1,144 @@
+.detail-hero { display: grid; grid-template-columns: minmax(0,47fr) minmax(0,53fr); align-items: center; gap: 1.8% }
+.detail-hero header { padding-block: 16px 21px }
+.detail-hero h1 { font-size: clamp(2.05rem,4.06vw,3.5rem); line-height: 1.03; letter-spacing: -.024em; text-wrap: balance; font-weight: 790 }
+.detail-hero.training h1 { font-size: clamp(2.2rem,5.09vw,4.38rem); line-height: .985; letter-spacing: -.02em; max-width: 17ch }
+.detail-hero.news h1 { max-width: 19ch; font-size: clamp(2.12rem,4.15vw,3.56rem); font-weight: 720; line-height: 1; letter-spacing: -.021em }
+.detail-label { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; position: relative; margin-bottom: 21px; padding-bottom: 15px }
+.detail-label::after { content: ''; position: absolute; width: 58px; height: 4px; background: var(--orange); bottom: 0; border-radius: 2px }
+.detail-label .eyebrow { font-size: clamp(.91rem,1.48vw,1.25rem); letter-spacing: .025em; margin: 0 }
+.detail-hero .lead { margin-top: 16px; max-width: 46ch; line-height: 1.28; font-size: clamp(1.05rem,1.58vw,1.35rem); letter-spacing: -.019em; font-weight: 470 }
+.detail-visual { position: relative; isolation: isolate; aspect-ratio: 1.31; width: 108%; margin-left: -1.5% }
+.detail-visual::before { content: ''; z-index: -1; position: absolute; bottom: -7%; right: -2.5%; width: 85%; height: 35%; background: url(../assets/detail-wave.svg) center/100% 100% no-repeat }
+.detail-visual .cutout { position: absolute }
+.detail-visual img { width: 100%; height: 100%; object-fit: cover; clip-path: url(#hero-crop) }
+.detail-fallback { width: 100% }
+.detail-section h2 { margin-bottom: 16px }
+.event-website { margin-top: 17px; gap: 18px; min-width: 220px; font-size: 1rem }
+.detail-section .lead { max-width: 68ch }
+.detail-section .prose { line-height: 1.34; max-width: 67ch; letter-spacing: -.012em; font-size: clamp(1.04rem,1.58vw,1.32rem) }
+.detail-section .prose p + p { margin-top: .68em }
+.event-meta { display: grid; gap: 11px; margin-top: 24px; font-size: clamp(1.05rem,1.61vw,1.37rem); font-weight: 520; color: var(--ink); line-height: 1.29 }
+.event-meta .inline { gap: 20px }
+.event-meta svg { width: 28px; height: 28px; stroke-width: 1.8 }
+.registration, .byline { display: flex; gap: 17px; align-items: center; flex-wrap: wrap; margin-top: 24px; color: var(--ink); line-height: 1.27 }
+.registration .inline { gap: 14px; font-size: clamp(.91rem,1.44vw,1.17rem) }
+.registration .button + .inline { border-left: 1px solid #879bb7; padding-left: 20px }
+.registration .inline svg { width: 29px; height: 29px; stroke-width: 1.9 }
+.byline { gap: 16px; margin-block: 16px; font-size: .99rem }
+.byline .icon-disc, .byline .author-photo { width: 60px; height: 60px; flex: none; border-radius: 50%; object-fit: cover }
+.byline a { font-weight: 720; text-decoration: none }
+.byline a:hover { text-decoration: underline }
+.byline span:not(.icon-disc) { display: block; font-size: .86rem; margin-top: 3px }
+.byline p { flex: 1; min-width: 0; overflow-wrap: anywhere; border-left: 1px solid #90abce; padding-left: 17px }
+.byline time { display: block; font-size: .83rem; margin-top: 2px; color: var(--muted) }
+.contributions { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,330px),1fr)); gap: 16px; margin-top: 20px }
+.contributions > div { background: white; border-radius: 15px; padding: 18px 22px; display: flex; gap: clamp(15px,2.1vw,30px); align-items: start; border: 1px solid var(--line) }
+.contributions .icon-disc { width: 72px; height: 72px }
+.contributions .icon-disc svg { width: 38px; height: 38px; stroke-width: 1.7 }
+.contributions h3 { font-size: clamp(1.18rem,1.83vw,1.46rem); margin-top: 10px }
+.contributions .inline { margin-top: 10px; color: var(--ink) }
+.course { display: grid; grid-template-columns: minmax(0,1.92fr) minmax(305px,1fr); align-items: start; gap: clamp(28px,4vw,70px) }
+.course .prose { max-width: 100% }
+.course aside { padding: clamp(21px,2.2vw,33px) }
+.course aside h2 { font-size: 1.7rem }
+.course dl { margin-top: 12px }
+.course dl div { position: relative; display: grid; align-content: center; min-height: 66px; padding: 9px 0 9px 68px; line-height: 1.22; font-size: .965rem }
+.course dl div + div { border-top: 1px solid #d2e3f2 }
+.course dl dt { font-weight: 750; color: var(--ink) }
+.course dl dd { margin-top: 3px }
+.course dl span { position: absolute; left: 0; top: 50%; transform: translateY(-50%); background: #dcedff; width: 50px; height: 50px }
+.course dl span svg { width: 25px; height: 25px; stroke-width: 1.7 }
+.outcomes { margin-top: 16px; padding: 0; display: grid; grid-template-columns: repeat(2,1fr); gap: 16px 24px }
+.outcomes li { display: flex; gap: clamp(13px,1.95vw,26px); align-items: center; line-height: 1.22; font-size: 1rem }
+.outcomes li .icon-disc { width: 54px; height: 54px }
+.outcomes li svg { width: 26px; height: 26px; stroke-width: 1.7 }
+.trainers { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit,minmax(182px,1fr)) }
+.article-content { display: grid; grid-template-columns: minmax(0,1.04fr) minmax(0,1fr); gap: clamp(24px,4.8vw,76px); border-top: 1px solid var(--line); padding-top: 28px; margin-top: 31px }
+.article-content:not(:has(.article-aside)) > .prose { grid-column: 1/-1; margin-inline: auto }
+.article-content .prose { line-height: 1.35; letter-spacing: -.014em; font-size: clamp(1.03rem,1.52vw,1.23rem) }
+.article-content .prose h2 { margin-block: 1.1em .45em; line-height: 1.12; font-size: 1.6rem }
+.article-content.continuation { border-top: 0; margin-top: 25px; padding-top: 0 }
+.continuation .prose h2:first-child { margin-top: 0 }
+.article-aside img { width: 100%; aspect-ratio: 1.86; object-fit: cover; border-radius: 13px }
+.article-aside figcaption { margin-top: 9px; font-size: .84rem; line-height: 1.26; color: var(--muted) }
+.featured-quote { display: flex; gap: 26px; align-items: start; margin-top: 22px; padding-block: 17px }
+.featured-quote > svg { color: var(--orange); transform: rotate(180deg) }
+.featured-quote div { padding-left: 26px; border-left: 1px solid #92b9de }
+.featured-quote blockquote { color: var(--ink); font-size: clamp(1.1rem,1.72vw,1.42rem); font-weight: 550; line-height: 1.29; font-style: italic }
+.featured-quote figcaption { font-size: .93rem; margin-top: 12px; font-weight: 655 }
+.featured-quote figcaption::before { content:''; display:block; width:39px; height:3px; background:var(--orange); margin-bottom:9px }
+.related-stories { padding-top: 14px; border-top: 1px solid var(--line); margin-top: 23px }
+.related-stories h2 { font-size: clamp(1.4rem,2vw,1.84rem) }
+.related-list { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 12px }
+.related { flex-direction: row; align-items: center; padding: 12px; gap: 18px }
+.related .card-photo { width: 29%; aspect-ratio: 1.5; border-radius: 9px }
+.related .news-copy { display: grid; grid-template-columns: auto 25px; align-items: center; gap: 9px; padding: 0 }
+.related .card-meta { grid-column: 1/-1; margin: 0 }
+.related h3 { font-size: 1.06rem }
+.related .more { margin: 0; padding: 0 }
+@media(min-width: 951px) {
+  .events .detail-visual { aspect-ratio: 1.126 }
+  .events h1 { width: 104%; font-size: clamp(2.17rem,4.04vw,3.45rem); text-wrap: pretty; line-height: 1.02; letter-spacing: -.025em; font-weight: 800 }
+  .news .detail-visual::before { right: -5.3% }
+  .detail-hero.training .lead { max-width: 41ch }
+  .events .detail-visual img { object-position: 58% center }
+  .training .detail-visual { aspect-ratio: 1.34; margin-block: 18px 24px }
+  .news .detail-visual { aspect-ratio: 1.48; margin-left: -3.2%; align-self: center }
+  .detail-hero.news .detail-label { margin-bottom: 13px; padding-bottom: 10px }
+  .detail-hero.news header { padding-bottom: 0 }
+  .detail-hero.news .lead { margin-top: 12px }
+  .course { margin-top: clamp(42px,5.2vw,78px) }
+  .course aside { margin-right: -4% }
+  .events ~ .band { margin-inline: -2.25%; padding-block: 20px }
+}
+@media(min-width: 951px) and (max-width: 1050px) {
+  .registration { gap: 12px }
+  .registration .button + .inline { padding-left: 12px; gap: 9px }
+  .registration .button:not(.outline, .dark, .compact) { padding-inline: 15px }
+}
+@media(max-width: 950px) {
+  .detail-hero { grid-template-columns: 52% 1fr }
+  .detail-visual { aspect-ratio: 1.05; width: 101%; margin-left: -1% }
+  .detail-hero .registration .button + .inline { padding-left: 0; border-left: 0 }
+  .course { grid-template-columns: minmax(0,1fr) 286px }
+  .outcomes { grid-template-columns: 1fr; gap: 16px }
+  .article-content { grid-template-columns: 1fr 40%; column-gap: 24px; row-gap: 18px }
+  .related-list { grid-template-columns: 1fr }
+  .related .card-photo { max-width: 168px }
+}
+@media(max-width: 760px) {
+  .detail-hero, .course { grid-template-columns: minmax(0,1fr) }
+  .detail-hero { gap: 20px }
+  .detail-hero header { padding-block: 5px }
+  .detail-hero h1, .detail-hero.training h1, .detail-hero.news h1 { font-size: clamp(2rem,8vw,2.9rem); line-height: 1.06 }
+  .detail-hero.training h1 { text-wrap: pretty }
+  .detail-hero .lead { margin-top: 14px }
+  .detail-label { margin-bottom: 18px }
+  .detail-visual { margin-inline: auto; width: min(100%,545px); aspect-ratio: 1.46 }
+  .event-meta { font-size: 1rem }
+  .registration { gap: 12px }
+  .contributions > div { padding: 16px }
+  .contributions .icon-disc { width: 43px; height: 43px }
+  .contributions .icon-disc svg { width: 24px }
+  .outcomes li .icon-disc { width: 45px; height: 45px }
+  .course aside { grid-row: 1 }
+  .course dl { display: grid; grid-template-columns: repeat(2,1fr); gap: 0 16px }
+  .course dl div + div:nth-child(2) { border-top: 0 }
+  .article-content { display: block; padding-top: 24px }
+  .article-aside, .featured-quote { margin-top: 24px }
+  .featured-quote { gap: 12px }
+  .featured-quote > svg { width: 28px; height: 28px }
+  .featured-quote div { padding-left: 14px }
+}
+@media(max-width: 550px) {
+  .course dl { display: block }
+  .course dl div + div:nth-child(2) { border-top: 1px solid #d2e3f2 }
+  .related-list { gap: 14px }
+  .related { gap: 12px; padding: 12px }
+  .related .news-copy { display: flex; align-items: start }
+  .related .more { display: none }
+  .related .card-photo { width: 30%; align-self: stretch; aspect-ratio: auto }
+  .related .card-meta time { font-size: .78rem }
+  .related .card-photo img { height: 100%; min-height: 100px }
+  .related-stories .row-between { flex-wrap: wrap }
+}

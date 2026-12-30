@@ -1,0 +1,58 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { ArrowDown, ArrowRight, CalendarDays, ExternalLink, FileText, MapPin, UsersRound } from '@lucide/astro';
+import Layout from '../../layouts/Layout.astro';
+import DetailHero from '../../components/DetailHero.astro';
+import Links from '../../components/Links.astro';
+import Registration from '../../components/Registration.astro';
+import { viewable } from '../../lib/content';
+import { dateRange, url } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const events = await getCollection('events', viewable);
+  return events.map(entry => ({params:{slug:entry.id}, props:{entry}}));
+}
+interface Props {entry: CollectionEntry<'events'>}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const participation = Boolean(d.participation || d.contributions.length);
+const resources = d.status==='example' && !d.links.length ? [
+  {label:'All events', url:url('events/')},
+  {label:'Project team', url:url('people/')},
+  {label:'Get in touch', url:'#contact'},
+] : d.links;
+---
+<Layout title={d.title} section="News & Events" description={d.summary} editFile={entry.filePath}>
+  <article class="wrap">
+    <DetailHero entry={entry}>
+      <div class="event-meta">
+        <p class="inline"><CalendarDays/><strong>{dateRange(d.date,d.end).long}</strong></p>
+        <p class="inline"><MapPin/>{d.location}{d.format==='Online' && d.location==='Online' ? '' : ' · '+d.format}</p>
+        <p class="inline"><UsersRound/>Organised by {d.organiser}</p>
+      </div>
+      <Registration entry={entry}/>
+    </DetailHero>
+    <section class="section detail-section">
+      <h2 class="rule">About the event</h2>
+      <div class="prose"><Content/></div>
+      {d.website ? <a class="button outline event-website" href={d.website}><ExternalLink size={20}/>Event website <ArrowRight size={19}/></a>
+        : participation && <a class="button outline event-website" href="#participation"><CalendarDays size={20}/>Our sessions <ArrowDown size={19}/></a>}
+    </section>
+    {participation && <section class="section band detail-section" id="participation" tabindex="-1">
+      <h2 class="rule">ELEVATE-DM at the event</h2>
+      {d.participation && <p class="lead">{d.participation}</p>}
+      <div class="contributions">
+        {d.contributions.map(item=><div>
+          <span class="icon-disc">{item.kind==='Workshop' ? <UsersRound size={32}/> : <FileText size={32}/>}</span>
+          <div>
+            <span class="pill">{item.kind}</span>
+            <h3>{item.title}</h3>
+            {item.when && <p class="inline"><CalendarDays size={18}/>{item.when}</p>}
+          </div>
+        </div>)}
+      </div>
+    </section>}
+    <Links title="Event links" links={resources}/>
+  </article>
+</Layout>

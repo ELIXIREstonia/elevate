@@ -1,0 +1,9 @@
+status: example
+name: Liisa Kask
+role: Data steward
+partner: EE
+group: team
+order: 1
+photo: ../images/sample-01.webp
+focus: I help research teams turn their data plans into routines that work in the lab.
+packages: [wp2, wp6]

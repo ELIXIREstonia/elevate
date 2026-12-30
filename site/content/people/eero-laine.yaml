@@ -1,0 +1,9 @@
+status: example
+name: Eero Laine
+role: Infrastructure specialist
+partner: FI
+group: team
+order: 6
+photo: ../images/sample-06.webp
+focus: I work on the handover from a team’s active workspace to a trusted archive.
+packages: [wp2, wp4]

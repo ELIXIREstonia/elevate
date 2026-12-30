@@ -1,0 +1,37 @@
+---
+import { partners, url, type Partner } from '../lib/site';
+const labels: Partner[] = ['FI','EE','NL'];
+---
+<figure class="map" aria-label="Project partners in Europe">
+  <img src={url('graphics/europe.svg')} width="640" height="424" alt="Map of Europe highlighting Finland, Estonia and the Netherlands" fetchpriority="high"/>
+  <figcaption>
+    {labels.map(code => <a class:list={['map-label',code]} href={partners[code].website}>
+      <span class:list={['flag',code]} aria-hidden="true"></span>
+      <span><strong>{partners[code].country}</strong>{partners[code].name}</span>
+    </a>)}
+  </figcaption>
+</figure>
+<style>
+  .map { position: relative; width: 100%; aspect-ratio: 640/424; container-type: inline-size }
+  .map > img { width: 100% }
+  .map-label { position: absolute; transform: translateY(-50%); left: 66.6%; right: -2%; display: flex; align-items: flex-start; gap: 2.8cqw; font-size: clamp(.77rem,2.54cqw,1.14rem); line-height: 1.24; font-weight: 515; letter-spacing: -.025em; color: var(--ink); text-decoration: none }
+  .map-label > span:last-child { flex: 1 }
+  .map-label strong { display: block; text-transform: uppercase; margin-bottom: .14em; font-weight: 790; letter-spacing: .015em }
+  .map-label:hover strong { text-decoration: underline 2px var(--orange); text-underline-offset: .15em }
+  .map-label.FI { top: 21.65% }
+  .map-label.FI > span:last-child { max-width: 8.22em }
+  .map-label.EE { top: 41.5% }
+  .map-label.NL { top: 62.3% }
+  .map-label .flag { width: 5.6cqw; height: 5.6cqw; border-radius: 50%; box-shadow: 0 1px 3px #142f5322,inset 0 0 0 .7px #1228491c; margin-top: .11em }
+  @container (max-width: 440px) {
+    .map-label { left: 65%; right: 0; font-size: clamp(.69rem,3.1cqw,.87rem); line-height: 1.15; gap: 1.5cqw }
+    .map-label.FI { top: 19.5% }
+    .map-label.NL { top: 65% }
+    .map-label .flag { width: 5cqw; height: 5cqw }
+    .map-label > span:last-child { flex-basis: 100% }
+  }
+  @container (max-width: 330px) {
+    .map-label { font-size: .64rem }
+    .map-label .flag { display: none }
+  }
+</style>

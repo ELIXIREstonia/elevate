@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, Newspaper } from '@lucide/astro';
+import { detail, type Article } from '../lib/content';
+import { prettyDate } from '../lib/site';
+interface Props { entry: Article; related?: boolean }
+const {entry,related = false} = Astro.props;
+const {title,image,date,category,summary} = entry.data;
+const tone = category === 'Training' ? 'green' : category === 'Research' ? 'purple' : 'blue';
+---
+<article class:list={['link-card','news-card',{related}]}>
+  <div class="card-photo">
+    {image ? <Image src={image} alt="" width={Math.min(image.width,860)} format="webp" quality={82}/> : <Newspaper size={54}/>}
+  </div>
+  <div class="news-copy">
+    <div class="card-meta">
+      <span class="pill" data-tone={tone}>{category}</span>
+      <time datetime={date}>{prettyDate(date,true)}</time>
+    </div>
+    <h3><a href={detail(entry)}>{title}</a></h3>
+    {!related && <p>{summary}</p>}
+    <span class="more" aria-hidden="true">{!related && 'Read more'} <ArrowRight size={19}/></span>
+  </div>
+</article>

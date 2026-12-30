@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import { ArrowRight, Quote, UserRound } from '@lucide/astro';
+import Layout from '../../layouts/Layout.astro';
+import DetailHero from '../../components/DetailHero.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import Links from '../../components/Links.astro';
+import { byline, institution, profiles, stories } from '../../lib/content';
+import { prettyDate, url } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await stories()).map(entry => ({params:{slug:entry.id},props:{entry}}));
+}
+interface Props { entry: CollectionEntry<'news'> }
+const {entry} = Astro.props;
+const d = entry.data;
+const { name, person } = byline(entry, await profiles());
+const { Content } = await render(entry);
+const related = (await stories()).filter(article=>article.id!==entry.id)
+  .sort((a,b)=>Number(b.data.tags.some(tag=>d.tags.includes(tag))) - Number(a.data.tags.some(tag=>d.tags.includes(tag))))
+  .slice(0,2);
+---
+<Layout title={d.title} section="News & Events" description={d.summary} editFile={entry.filePath}>
+  <article class="wrap">
+    <DetailHero entry={entry}>
+      <div class="byline">
+        {person?.data.photo
+          ? <Image class="author-photo" src={person.data.photo} width={140} format="webp" alt=""/>
+          : <span class="icon-disc small"><UserRound size={24}/></span>}
+        <p>
+          {person ? <>
+            <a href={url('people/#'+person.id)}>{name}</a>
+            <span>{person.data.role} · {institution(person)}</span>
+          </> : <strong>{name}</strong>}
+          <time datetime={d.date}>{prettyDate(d.date)}</time>
+        </p>
+      </div>
+      {d.tags.length>0 && <div class="chips">{d.tags.map(tag=><span class="chip">{tag}</span>)}</div>}
+    </DetailHero>
+    <div class="article-content">
+      <div class="prose"><Content/></div>
+      {d.inset && <div class="article-aside">
+        <figure>
+          <Image src={d.inset} width={Math.min(1100,d.inset.width)} alt={d.caption ?? ''} format="webp" quality={82}/>
+          {d.caption && <figcaption>{d.caption}</figcaption>}
+        </figure>
+      </div>}
+    </div>
+    {d.quote && <figure class="featured-quote band">
+        <Quote size={46} fill="currentColor" stroke-width={0}/>
+        <div>
+          <blockquote>{d.quote.text}</blockquote>
+          <figcaption>{d.quote.by}</figcaption>
+        </div>
+    </figure>}
+    {d.followUp && <section class="article-content continuation">
+      <div class="prose">
+        <h2>{d.followUp.title}</h2>
+        {d.followUp.paragraphs.map(p=><p>{p}</p>)}
+      </div>
+      {d.followUp.image && <figure class="article-aside">
+        <Image src={d.followUp.image} width={Math.min(1100,d.followUp.image.width)} format="webp" alt={d.followUp.caption ?? ''} quality={82}/>
+        {d.followUp.caption && <figcaption>{d.followUp.caption}</figcaption>}
+      </figure>}
+    </section>}
+    <Links title="Further reading" links={d.links}/>
+    {related.length > 0 && <section class="section related-stories">
+      <div class="row-between">
+        <h2>Related news</h2><a class="more" href={url('news/')}>See all news <ArrowRight size={20}/></a>
+      </div>
+      <div class="related-list">
+        {related.map(article=><NewsCard entry={article} related/>)}
+      </div>
+    </section>}
+  </article>
+</Layout>

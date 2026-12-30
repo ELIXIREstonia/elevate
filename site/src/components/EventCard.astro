@@ -1,0 +1,23 @@
+---
+import { ArrowRight, MapPin, UsersRound } from '@lucide/astro';
+import { detail, type Activity } from '../lib/content';
+import { dateRange } from '../lib/site';
+interface Props {entry: Activity; condensed?: boolean}
+const { entry, condensed = false } = Astro.props;
+const d = entry.data;
+const range = dateRange(d.date,d.end);
+const local = entry.collection === 'training' && d.location.includes(',') ? d.location.split(', ').slice(-2).join(', ') : d.location;
+const role = {Organiser: 'Organised by ELEVATE-DM', Participant:'ELEVATE-DM participating', 'Co-organiser':'Co-organised by ELEVATE-DM'}[d.role];
+---
+<article class:list={['link-card','event-card',{condensed}]}>
+  <time class:list={['date-block',{long:range.days.length>6}]} datetime={d.date} aria-label={range.long}>
+    <strong>{range.days}</strong><span>{range.month}</span>
+  </time>
+  <div class="event-copy">
+    <span class="pill" data-tone={entry.collection === 'training' ? 'green' : d.type === 'Conference' ? 'blue' : 'purple'}>{d.type}</span>
+    <h3><a href={detail(entry)}>{d.title}</a></h3>
+    <p class="inline"><MapPin size={17} />{local}</p>
+    {!condensed && <p class="inline"><UsersRound size={17}/>{role}</p>}
+  </div>
+  <span class="round-arrow" aria-hidden="true"><ArrowRight size={21}/></span>
+</article>

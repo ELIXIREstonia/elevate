@@ -1,0 +1,44 @@
+---
+import { Mail } from '@lucide/astro';
+import { faGithub, faLinkedin, faOrcid, faYoutube } from '@fortawesome/free-brands-svg-icons';
+import { release } from '../lib/site';
+
+interface Props {
+  links: { linkedin?: string; orcid?: string; github?: string; youtube?: string; email?: string };
+  name?: string;
+  sample?: boolean;
+  includeIdentifier?: boolean;
+}
+const { links, name, sample=false, includeIdentifier=false } = Astro.props;
+const networks = [
+  { icon:faLinkedin, label:'LinkedIn', href:links.linkedin },
+  { icon:faOrcid, label:'ORCID', href:links.orcid },
+  { icon:faGithub, label:'GitHub', href:links.github },
+  { icon:faYoutube, label:'YouTube', href:links.youtube },
+  { icon:null, label:'Email', href:name && links.email ? 'mailto:'+links.email : undefined },
+];
+const placeholders = name ? (includeIdentifier ? ['LinkedIn','ORCID','Email'] : ['LinkedIn','Email']) : ['LinkedIn','GitHub','YouTube'];
+const pending = !release && sample && !networks.some(n=>n.href);
+const visible = networks.filter(n=> n.href || (pending && placeholders.includes(n.label)));
+---
+{visible.length>0 && <div class:list={['networks',{profile:!!name,pending}]} aria-hidden={pending ? 'true' : undefined}>
+  {visible.map(({icon,label,href}) => {
+    const Tag = href ? 'a' : 'span';
+    const title = name ? label+' · '+name : label;
+    return <Tag href={href} title={pending ? label+' link pending' : title} aria-label={href ? title : undefined} data-service={label}>
+      {icon ? <svg viewBox={'0 0 '+icon.icon[0]+' '+icon.icon[1]} width="1em" height="1em" fill="currentColor" aria-hidden="true">
+        <path d={String(icon.icon[4])}/>
+      </svg> : <Mail size="1em" stroke-width={2.25}/>}
+    </Tag>;
+  })}
+</div>}
+<style>
+  .networks { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(24px,2.7vw,34px); font-size: clamp(23px,2.58vw,31px); margin-top: 11px }
+  .networks a,.networks span { display:grid; place-items:center; min-width:24px; min-height:24px }
+  .networks a:hover { color: #ffb05b }
+  .profile { font-size: 19px; gap: clamp(9px,1.36vw,22px); margin-top: 7px; color: var(--ink) }
+  .profile [data-service='LinkedIn'] { color: #086dab }
+  .profile [data-service='ORCID'] { color: #6b9012 }
+  .profile a:hover { color: var(--action) }
+  .pending { opacity: .73; cursor: default }
+</style>

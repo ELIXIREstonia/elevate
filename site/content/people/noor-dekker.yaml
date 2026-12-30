@@ -1,0 +1,9 @@
+status: example
+name: Noor Dekker
+role: Research data specialist
+partner: NL
+group: team
+order: 5
+photo: ../images/sample-05.webp
+focus: I study how well data can be understood and reused outside its original context.
+packages: [wp1, wp3]

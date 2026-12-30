@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { release } from '../lib/site';
+---
+<Layout title="Image credits">
+  <article class="article-simple">
+    <h1 class="rule">Image credits</h1>
+    <div class="prose">
+      <h2>Photographs</h2>
+      <ul>
+        <li><a href="https://commons.wikimedia.org/wiki/File:University_of_Tartu_Estonia.jpg">University of Tartu Estonia</a> by Tõnu Mauring, licensed under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Heart_of_Tartu.jpg">Heart of Tartu</a> by Loode-Boreaallane, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:St_Stephans_Vienna_from_Hoch_Haus_-_5_(11254909016).jpg">St Stephans Vienna from Hoch Haus – 5</a> by Andrew Nash, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+      </ul>
+      <p>These photographs have been resized, compressed and cropped to fit the pages. The versions shown here retain the licences listed above.</p>
+      {!release && <p>Illustrative portraits, event scenes and desk photographs in the preview are AI-generated. They do not document the actual team or any project activity.</p>}
+      <h2>Map and graphic elements</h2>
+      <p>The partner map uses public domain data from <a href="https://www.naturalearthdata.com/">Natural Earth</a> via <a href="https://github.com/topojson/world-atlas">world-atlas</a>. Icons are from <a href="https://lucide.dev/">Lucide</a>. Social and repository icons are from <a href="https://fontawesome.com/">Font Awesome Free</a> by Fonticons, Inc. under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The typefaces are Montserrat, Figtree and Inter.</p>
+    </div>
+  </article>
+</Layout>

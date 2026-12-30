@@ -1,0 +1,90 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import OutputsDiagram from '../components/OutputsDiagram.astro';
+import { ArrowRight, ArrowUpRight, FileText, GraduationCap, Layers, Mail, NotebookText } from '@lucide/astro';
+import { page, results, setting } from '../lib/content';
+import { url } from '../lib/site';
+
+const [content, outputs, site] = await Promise.all([page('outputs'),results(),setting()]);
+---
+<Layout title="Outputs" section="Outputs" description={content.intro} editFile="content/pages/outputs.yaml">
+  <div class="wrap">
+    <PageHero scene="outputs" data={content}/>
+    {content.diagram && <OutputsDiagram diagram={content.diagram}/>}
+    <section class="section featured">
+      <p class="eyebrow rule">Featured outputs</p>
+      <div class="row-between">
+        <h2>Selected results</h2>
+        {outputs.some(o=>o.data.status==='example') && <p class="note">Examples for review</p>}
+      </div>
+      {outputs.length>0 ? <div class="grid">
+        {outputs.map(({ id, data }) => {
+          const training = data.category==='Training material';
+          const report = data.category==='Report';
+          const Icon = training ? GraduationCap : report ? NotebookText : FileText;
+          const tone = training ? 'green' : report ? 'orange' : 'blue';
+          return <article class="result-card" id={id} tabindex="-1">
+            <span class="icon-disc small" data-tone={tone}><Icon size={26}/></span>
+            <div class="card-meta"><span class="pill" data-tone={tone}>{data.category}</span><time>{data.year}</time></div>
+            <h3>{data.title}</h3>
+            <p>{data.summary}</p>
+            <div class="result-links">
+              <a class="chip small" href={url('about/#'+data.package.id)}>{data.package.id.toUpperCase()}</a>
+              {data.links.map(link=><a href={link.url}>{link.label} <ArrowUpRight size={17}/></a>)}
+            </div>
+          </article>;
+        })}
+      </div> : <p class="empty">The first resources will be listed here as they become available.</p>}
+    </section>
+    <section class="repositories band">
+      <div>
+        <h2>{site.zenodo || site.github ? 'Explore all project outputs' : 'Explore the project’s work'}</h2>
+        <p>{site.zenodo || site.github ? 'Browse our repositories for publications, training materials and software.' : 'See how the partners develop research, training materials and practical guidance together.'}</p>
+      </div>
+      <div class="chips">
+        {site.zenodo && <a class="button dark" href={site.zenodo}><Layers size={22}/> Explore our Zenodo community <ArrowUpRight size={20}/></a>}
+        {site.github && <a class="button outline" href={site.github}>View our GitHub <ArrowUpRight size={20}/></a>}
+        {!site.zenodo && !site.github && <>
+          <a class="button dark" href={url('about/#work-packages')}><Layers size={22}/> View work packages <ArrowRight size={20}/></a>
+          <a class="button outline" href="#contact"><Mail size={21}/> Get in touch <ArrowRight size={20}/></a>
+        </>}
+      </div>
+    </section>
+  </div>
+</Layout>
+<style>
+  .featured { margin-top: 24px }
+  .eyebrow { margin-bottom: 10px }
+  .featured .row-between { flex-wrap: wrap; gap: 6px }
+  .featured h2 { font-size: clamp(1.83rem,3.14vw,2.65rem) }
+  .grid { margin-top: 17px; gap: 15px }
+  .result-card { padding: 16px 16px 15px; padding-left: 69px; display: flex; flex-direction: column; gap: 9px }
+  .result-card:target { outline: 3px solid var(--orange); outline-offset: 3px }
+  .result-card .icon-disc { position: absolute; left: 13px; top: 13px; width: 48px; height: 48px }
+  .result-card .card-meta { margin: 0 }
+  .result-card h3 { font-size: clamp(1.04rem,1.55vw,1.28rem); line-height: 1.14; letter-spacing: -.023em; font-family: inherit; font-weight: 790 }
+  .result-card p { margin-bottom: 7px; font-size: clamp(.91rem,1.28vw,1.055rem); line-height: 1.24 }
+  .result-links { display: flex; align-items: center; margin-top: auto; gap: 12px; flex-wrap: wrap }
+  .result-links a:first-child { margin-right: auto }
+  .result-links a:not(.chip) { display: inline-flex; gap: 4px; font-weight: 700; align-items: center; text-decoration: none; color: var(--ink) }
+  .result-links a:not(.chip):hover { text-decoration: underline }
+  .repositories { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 32px; padding-block: 18px }
+  .repositories h2 { font-size: 1.7rem }
+  .repositories p { margin-top: 6px; max-width: 57ch; font-size: clamp(.95rem,1.36vw,1.1rem); line-height: 1.25 }
+  .repositories .chips { gap: clamp(10px,1.45vw,22px); flex-shrink: 0; max-width: 58% }
+  @media(min-width: 976px) {
+    .grid { margin-inline: -1.6% }
+    .repositories { margin-inline: -2.35% }
+    .result-links { margin-left: -49px }
+    .repositories .chips { border-left: 1px solid #7593ab; padding-block: 8px; padding-left: 2.5% }
+    .repositories .button.dark { min-width: clamp(238px,26.8vw,330px) }
+    .repositories .button { font-size: clamp(.86rem,1.38vw,1.02rem); padding-inline: clamp(12px,1.8vw,22px); gap: .75em }
+  }
+  @media(max-width: 975px) {
+    .repositories { flex-direction: column; align-items: start }
+    .repositories .chips { max-width: 100% }
+    .result-card { padding: 19px }
+    .result-card .icon-disc { position: static }
+  }
+</style>

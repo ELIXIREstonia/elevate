@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import { UserRound } from '@lucide/astro';
+import SocialLinks from './SocialLinks.astro';
+import { institution, type Profile } from '../lib/content';
+import { partners, url } from '../lib/site';
+interface Props { person: Profile; variant?: 'team'|'steering'|'advisory'|'trainer' }
+const {person, variant = person.data.group} = Astro.props;
+const d = person.data;
+const trainer = variant === 'trainer';
+---
+<article id={trainer ? undefined : person.id} class:list={['person-card',variant]} data-country={d.partner} tabindex="-1">
+  {d.photo ? <Image class="portrait" src={d.photo} width={280} format="webp" alt=""/> :
+    <span class="portrait fallback"><UserRound size={36}/></span>}
+  <div class="person-detail">
+    <h3>
+      {d.partner && !trainer && <span class:list={['flag',d.partner]}><span class="sr-only">{partners[d.partner].country}, </span></span>}
+      {trainer ? <a href={url('people/#'+person.id)}>{d.name}</a> : d.name}
+    </h3>
+    {variant === 'team' && <p class="role">{d.role}</p>}
+    <p class="org">{institution(person)}</p>
+    {variant === 'steering' && <p class="role">{d.role}</p>}
+    {variant === 'team' && d.focus && <p class="focus">“{d.focus}”</p>}
+    {variant === 'team' && d.packages.length > 0 && <div class="chips">
+      {d.packages.map(w => <a class="chip small" href={url('about/#'+w.id)}>{w.id.toUpperCase()}</a>)}
+    </div>}
+    {!trainer && <SocialLinks name={d.name} links={d} sample={d.status==='example'} includeIdentifier={variant==='team'}/>}
+  </div>
+</article>
+<style>
+  .person-card { display: flex; padding: 12px; gap: clamp(12px,1.5vw,19px); align-items: flex-start }
+  .portrait { object-fit: cover; object-position: center; border-radius: 12px; width: 36.5%; flex: none; aspect-ratio: 4 / 5.2 }
+  .fallback { align-self: flex-start; background: var(--pale); color: var(--muted); display: grid; place-items: center }
+  .person-detail { min-width: 0; font-size: clamp(.81rem,1.18vw,.95rem); line-height: 1.2; overflow-wrap: anywhere }
+  .person-card h3 { font-family: inherit; letter-spacing: -.025em; font-weight: 775; display: flex; gap: 7px; align-items: center; font-size: clamp(.94rem,1.39vw,1.1rem); margin-bottom: 4px }
+  .flag { width: 20px; height: 13px }
+  .org { color: #24466b; font-weight: 550 }
+  .focus { font-style: italic; margin-top: 8px; line-height: 1.22 }
+  .chips { margin-top: 8px; gap: 6px }
+  .chip.small { font-size: .74rem; padding: 3px 11px; line-height: 1.3 }
+  .person-card:target { outline: 3px solid #ef7102; outline-offset: 3px }
+  .steering { text-align: center; flex-direction: column; align-items: center; gap: 9px; padding: 10px }
+  .steering .portrait { width: min(65%,88px); aspect-ratio: 1.17; margin-inline: auto }
+  .steering h3,.steering :global(.networks) { justify-content: center }
+  .advisory, .trainer { align-items: center; gap: 14px }
+  .advisory { gap: 10px; padding: 10px; align-items:flex-start }
+  .advisory :global(.networks), .steering :global(.networks) { gap: 6px; margin-top: 4px; font-size: 17px }
+  .advisory h3 { font-size: clamp(.84rem,1.17vw,1rem) }
+  .steering .role { margin-top: 3px; font-size: .9em }
+  .advisory .portrait, .trainer .portrait { width: 60px; aspect-ratio: 1/1 }
+  .trainer { padding: 0; border: 0; box-shadow: none }
+  .trainer .portrait { border-radius: 50% }
+  .trainer h3 { font-size: 1rem }
+  .trainer a { text-decoration: none }
+  .trainer a:hover { text-decoration: underline }
+  .trainer .org { font-size: .83rem }
+  @media(min-width: 990px) and (max-width: 1170px) {
+    .person-card.team { padding: 11px; gap: 13px }
+    .team .portrait { width: 35% }
+    .advisory .portrait { width: 49px; aspect-ratio: 4/5 }
+    .advisory .person-detail,.steering .person-detail { font-size: .79rem }
+  }
+  @media(max-width: 989px) {
+    .person-detail { font-size: .92rem; line-height: 1.3 }
+    .team .portrait { width: 33% }
+    .team .focus { line-height: 1.36; margin-top: 10px }
+    .team h3 { font-size: 1.07rem }
+  }
+  @media(max-width: 720px) {
+    .person-card.steering { flex-direction: row; text-align: left; align-items: center; gap: 14px }
+    .steering .portrait { width: 66px; margin: 0 }
+    .steering h3, .steering :global(.networks) { justify-content: flex-start }
+  }
+  @media(max-width: 540px) {
+    .person-card.team { padding: 15px; gap: 16px }
+    .team .portrait { width: 33% }
+    .person-card h3 { font-size: 1.06rem }
+  }
+</style>

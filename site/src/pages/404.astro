@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url } from '../lib/site';
+---
+<Layout title="Page not found">
+  <div class="article-simple">
+    <p class="eyebrow">404</p>
+    <h1 class="rule">Page not found</h1>
+    <p class="prose">The page may have moved. Use search or <a href={url()}>return to the homepage</a>.</p>
+  </div>
+</Layout>

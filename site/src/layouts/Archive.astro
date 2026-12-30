@@ -1,0 +1,57 @@
+---
+import Layout from './Layout.astro';
+import Crumbs from '../components/Crumbs.astro';
+interface Props { title: string; filters: string[] }
+const {title,filters} = Astro.props;
+---
+<Layout title={title} section="News & Events">
+  <div class="wrap">
+    <Crumbs title={title}/>
+    <div class="row-between heading">
+      <h1 class="rule">{title}</h1>
+      {filters.length>1 && <label class="js-only">
+        Filter by type
+        <select id="type-filter">
+          <option value="">All types</option>
+          {filters.map(filter => <option>{filter}</option>)}
+        </select>
+      </label>}
+    </div>
+    <div id="archive"><slot/></div>
+    <p class="empty" hidden id="no-matches">No entries for this selection.</p>
+    <p class="sr-only" role="status" id="archive-count"></p>
+  </div>
+</Layout>
+<script>
+  const select = document.querySelector<HTMLSelectElement>('#type-filter');
+  const sections = document.querySelectorAll<HTMLElement>('#archive section');
+  const total = document.querySelector<HTMLElement>('#archive-count')!;
+  const empty = document.querySelector<HTMLElement>('#no-matches')!;
+  function applyFilter(){
+    if(!select) return;
+    let visible = 0;
+    for(const section of sections){
+      let count = 0;
+      const entries = section.querySelectorAll<HTMLElement>('[data-type]');
+      entries.forEach(entry=>{
+        entry.hidden = !!select.value && entry.dataset.type !== select.value;
+        if(!entry.hidden) count++;
+      });
+      section.hidden = !count && (!!select.value || entries.length>0);
+      visible += count;
+    }
+    empty.hidden = visible > 0;
+    total.textContent = visible+' '+(visible===1?'entry':'entries')+' shown.';
+  }
+  select?.addEventListener('change',applyFilter);
+  window.addEventListener('pageshow',applyFilter);
+</script>
+<style>
+  .heading { flex-wrap: wrap; margin-block: 36px }
+  h1 { font-size: clamp(2.2rem,4vw,3.15rem) }
+  label { font-weight: 600; display: flex; align-items: center; gap: 12px }
+  select { border-radius: 12px; padding: 9px 14px; color: var(--ink); border: 1px solid #8199ae; background-color: white }
+  #archive :global(section + section) { margin-top: 40px }
+  #archive :global(h2) { margin-bottom: 21px; font-size: 1.65rem }
+  #archive :global([data-type] article) { height: 100% }
+</style>

@@ -1,0 +1,9 @@
+status: example
+name: Erik Tamm
+role: Technical lead
+partner: EE
+group: team
+order: 4
+photo: ../images/sample-04.webp
+focus: I want our software to make it easier to document data as we collect it.
+packages: [wp1, wp4]

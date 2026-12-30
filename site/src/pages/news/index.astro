@@ -1,0 +1,14 @@
+---
+import Archive from '../../layouts/Archive.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { stories } from '../../lib/content';
+const news = await stories();
+const categories = [...new Set(news.map(a=>a.data.category))].sort();
+---
+<Archive title="All news" filters={categories}>
+  <section aria-label="News articles">
+    {news.length ? <div class="grid">
+      {news.map(article=><div data-type={article.data.category}><NewsCard entry={article}/></div>)}
+    </div> : <p class="empty">News and project updates will appear here.</p>}
+  </section>
+</Archive>
